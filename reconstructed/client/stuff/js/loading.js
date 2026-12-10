@@ -35,7 +35,6 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById("elementcounter").innerText = "done!"
         }
     }
-
     function isElementLoaded(el) {
         if (el.tagName === 'IMG') return el.complete;
         if (el.tagName === 'SCRIPT') return el.readyState === 'complete' || el.readyState === 'loaded';
@@ -49,6 +48,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const messageforyou = document.getElementById('messageforyou');
     const randomtextstuff = [
         "we are failing AP Research"
+        "Abdullah stop, do your work"
+        "Jake stop selling Santagrams or else"
     ];
     if (loadingScreen) {
         messageforyou.innerText = randomtextstuff[Math.floor(Math.random() * randomtextstuff.length)];
