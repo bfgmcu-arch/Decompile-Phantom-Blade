@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, minimal-ui, shrink-to-fit=yes">
+      <title>Study.com | Calculus</title>
+      <link href="/stuff/css/search.css" rel="stylesheet" type="text/css" />
+      <link href="/stuff/css/alert.css" rel="stylesheet" type="text/css" />
+      <link rel="manifest" href="manifest.json"/>
+      <link rel="icon" href="/stuff/logo.png">
+      <meta property="og:title" content="frogie's arcade">
+      <meta name="theme-color" content="#00ffa6">
+      <meta name="msapplication-TileColor" content="#00ffa6">
+      <meta property="og:image" content="/stuff/logo.png">
+      <meta name="description" content="the games just for you">
+      <script src="/1nd2h/uq079set.js"></script>
+      <script src="/stuff/js/frame.js"></script>
+      <meta property="og:description" content="the games just for you">
+</head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JMXEZ1F6QH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-JMXEZ1F6QH');
+    </script>
+<body>
+    <script src="/stuff/js/alert.js"></script>
+    <div class="message-box" id="messageBox"></div>
+   <!-- <div id="menubuttons">
+          <img class="headericons" id="menubutton" src="/stuff/icons/menu.svg">
+          <img class="headericons" id="menubutton2" style="display:none" src="/stuff/icons/close.svg">
+        </div> 
+        -->
+    <div id="loadingbar"></div>
+    <div id="gooei">
+      <div id="blur" onclick="runorhide()"></div>
+      <form id="shutitchicken">
+            <input id="teacher-snitching-engine" value="https://duckduckgo.com/?t=h_&q=%s" type="hidden"/> 
+            <input id="teacher-setup-dialogs-container-searchbar" style="position: relative;" type="text" placeholder="search anything..." class="form__input"/>
+          </form>
+    </div>
+    <iframe src="" id="iframeid" style="bottom: 0" marginheight="0px" marginwidth="0px"  allowfullscreen></iframe>
+            <div id="footer">
+              <img class="headericons" style="transform: scale(1.3);" src="/stuff/logo.png" onclick="window.location.href='/';">
+            <input id="teacher-setup-dialogs-container" type="text" placeholder="search anything..." class="form__input"/>
+            <div class="right">
+                <img class="headericons" src="/stuff/icons/back.svg" onclick="goback()">
+                <img class="headericons" src="/stuff/icons/forward.svg" onclick="rotatetozone()">
+                <img class="headericons" src="/stuff/icons/reload.svg" onclick="fn_reload()">
+            </div>
+        </div>
+    <style>
+        #shutitchicken{
+            padding: 3px;
+            height: 0
+        }
+    </style>
+    <script>
+          function goFullscreen(id) {
+        var element = document.getElementById(id);
+        if (element.mozRequestFullScreen) {
+          element.mozRequestFullScreen();
+        } else if (element.webkitRequestFullScreen) {
+          element.webkitRequestFullScreen();
+        }
+    }
+document.getElementById('teacher-setup-dialogs-container').addEventListener('mousedown', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            var thebox = document.getElementById("gooei");
+            var theinput = document.getElementById("teacher-setup-dialogs-container-searchbar");
+            theinput.value = document.getElementById('teacher-setup-dialogs-container').value
+            thebox.style.opacity = "1"
+            thebox.style.visibility = "visible"
+            setTimeout(() => theinput.focus(), 300);
+        });
+        function runorhide(){
+          var thebox = document.getElementById("gooei");
+          thebox.style = "opacity: 0; visibility: hidden;"
+        }
+document.getElementById('teacher-setup-dialogs-container-searchbar').addEventListener('blur', () => {
+      runorhide()
+    });
+document.getElementById('menubutton').addEventListener('click', function() {
+            var thebox = document.getElementById("header");
+            var iframething = document.getElementById("iframeid")
+            var menubuttonbutton = document.getElementById('menubutton')
+            var menubuttonbutton2 = document.getElementById('menubutton2')
+            thebox.style = "top: 0;"
+            thebox.style.visibility = "hidden";
+            iframething.style = "height: calc(100vh - 67.5px);"
+            menubuttonbutton.style = "display:none"
+            menubuttonbutton2.style = null
+        });
+          document.getElementById('menubutton2').addEventListener('click', function() {
+            var thebox = document.getElementById("header");
+            var iframething = document.getElementById("iframeid")
+            var menubuttonbutton = document.getElementById('menubutton')
+            var menubuttonbutton2 = document.getElementById('menubutton2')
+            thebox.style = "top: -100px;"
+            iframething.style = "height: 100%;"
+            menubuttonbutton.style = null
+            menubuttonbutton2.style = "display:none"
+        });
+                    let socket
+function connectWebSocket() {
+    socket = new WebSocket(getprotocol() + window.location.host + '/api/onlineusers');
+
+    socket.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+};
+
+socket.onclose = () => {
+    console.warn(`attempting to get online users...`, event);
+    setTimeout(connectWebSocket, 5000);
+};
+
+socket.onerror = function(error) {
+        console.error(`WebSocket error:`, error);
+        webSocket.close();
+    };
+}
+    </script>
+        <div style="display:none;" aria-hidden="true">
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      <h1>Educational Resources and Online Learning Platform</h1>
+      <p>Comprehensive education platform for students, teachers, and lifelong learners. Access online courses, study materials, exam preparation resources, and interactive learning tools.</p>
+      <section>
+        <h2>Academic Subjects</h2>
+        <p>Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography, Biology, Chemistry, Physics, Algebra, Geometry, Calculus, Statistics, Computer Science, Programming, Foreign Languages, Art, Music</p>
+      </section>
+      <section>
+        <h2>Educational Services</h2>
+        <p>Online courses, college credit, exam preparation, test prep, tutoring, homework help, study guides, practice tests, educational videos, interactive lessons, learning resources, curriculum development, academic support, student success, teacher resources, educational technology, e-learning, distance education, virtual classroom, online tutoring, academic coaching</p>
+      </section>
+      <section>
+        <h2>Student Levels</h2>
+        <p>K-12 education, elementary school, middle school, high school, college, university, graduate school, continuing education, adult learning, professional development, certification programs, degree programs, homeschool education</p>
+      </section>
+      <section>
+        <h2>Test Preparation</h2>
+        <p>SAT prep, ACT prep, GRE prep, GMAT prep, LSAT prep, MCAT prep, AP courses, Advanced Placement, standardized tests, college entrance exams, professional certification exams, state assessments, final exams, midterms</p>
+      </section>
+      <section>
+        <h3>Learning Methods</h3>
+        <p>Interactive learning, video lessons, practice quizzes, flashcards, study notes, educational games, adaptive learning, personalized education, self-paced learning, collaborative learning, project-based learning, STEM education, critical thinking, problem solving</p>
+      </section>
+      
+    </div>
+    </body>
+</html>

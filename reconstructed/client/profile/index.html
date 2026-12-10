@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Study.com | Profiles</title>
+        <link rel="icon" href="/stuff/logo.png">
+        <link rel="stylesheet" href="/stuff/css/styles.css">
+        <link rel="stylesheet" href="/stuff/css/alert.css">
+        <link rel="stylesheet" href="/stuff/css/alert.css">
+        <script src="/stuff/js/alert.js"></script>
+        <script src="/stuff/js/messages.js"></script>
+        <script src="/stuff/js/exportindexeddb.js"></script>
+        <script src="/stuff/js/importindexeddb.js"></script>
+        <link rel="icon" href="/stuff/logo.png">
+        <meta property="og:title" content="Educational Resources and Online Learning Platform">
+        <meta property="og:site_name" content="Educational Resources and Online Learning Platform"/>
+        <meta name="msapplication-TileColor" content="#00ffa6">
+        <meta property="og:image" content="/stuff/other/ixl.png">
+        <meta name="description" content="Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography">
+        <meta property="og:description" content="Mathematics, Science, English, History, Literature, Writing, Reading, Social Studies, Geography">
+    </head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JMXEZ1F6QH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JMXEZ1F6QH');
+</script>
+    <body>
+      <div id="menubuttons" style="display:none;">
+          <img class="headericons" id="menubutton" src="/stuff/icons/menu.svg">
+          <img class="headericons" id="menubutton2" style="display:none" src="/stuff/icons/close.svg">
+        </div>
+      <div id="headerandfooterbox" style="visibility:hidden; opacity: 0;"></div>
+        <div id="header">
+            <img class="headericons" style="transform: scale(1.3);" src="/stuff/logo.png" onclick="window.location.href='/';">
+            <div class="right">
+                <img class="headericons" src="/stuff/icons/calc.svg" onclick="window.location.href='/math/';">
+                <img class="headericons" src="/stuff/icons/border-all-solid.svg" onclick="window.location.href='/reading/';">
+                <img class="headericons" src="/stuff/icons/handshake-solid.svg" onclick="window.location.href='/partners.html';">
+                <img class="headericons" src="/stuff/icons/plus-solid.svg" onclick="window.location.href='/extras.html';">
+            </div>
+        </div>
+        <div class="message-box" id="messageBox"></div>
+        <div id="roddywithaninvincibilitypotionprofilesedition">
+            <br>
+            <br>
+            <br>
+                  <div id="user-info">
+                    <div id="namearea" style="display: flex; justify-content: center;">
+                    <img id="big-profile-pic" src="" style="border-radius: 50%;"></img>
+                    <h2 id="user-name"></h2>
+                  </div>
+                    <br>
+                    <div id="info-user-bio" style="display: none;"></div>
+                   <!-- <button id="editbio" onclick="window.location.href='editbio.html';">Edit Account </button>
+                    <button id="pcustomization" onclick="window.location.href='profilecustomization.html';">Profile Customization</button>
+                    -->
+                    <h2 id="totally-uid">UID: </h2> <h2 id="uid"></h2>
+                    <h4 id="theme-choice" style="display: none;"></h4>
+                    <img id="badge" style="display: none;" src=""></img>
+                    <br>
+                    <input type="range" id="volume-control" min="0" max="1" step="0.01" value="1" style="display: none;">
+                    <br>
+                    <button id="downloadAudio" style="display: none">download audio</button>
+                  </div>
+                  <h4 id="skeebeedeebanned" style="color: #EF333F; display: none;">your account has been disabled!</h4>
+                  <br>
+                  <button id="signin" onclick="googleSignIn()">login with google</button>
+                  <br>
+                  <br>
+                  <br>
+                <!--  <button id="savelocalstorage" onclick="saveunitydata();">Save idbfs</button>
+                  <button id="savelocalstorage" onclick="loadunitydata();">Load idbfs</button> -->
+                  <div id="broteinshake">
+                    <div>
+                      <img id="editbio" class="headericons" src="/stuff/icons/edit.svg" onclick="openscreen(1)">
+                      <img id="pcustomization" class="headericons" src="/stuff/icons/paint.svg" onclick="openscreen(2)">
+                      <img id="savelocalstorage" class="headericons" src="/stuff/icons/upload.svg" onclick="openscreen(6)">
+                      <img id="locadlocalstorage" class="headericons" src="/stuff/icons/download.svg" onclick="openscreen(7)">
+                      <img id="share" class="headericons" src="/stuff/icons/share.svg" onclick="openscreen(0)">
+                    </div>
+                    <img id="logout" class="headericons" src="/stuff/icons/logout.svg" onclick="firebase.auth().signOut().then();">
+                  </div>
+        </div>
+        <div id="footer">
+            <p id="online">online users:</p>
+            <div class="right">
+                <img class="headericons" src="/stuff/icons/settings.png" onclick="window.location.href='/settings.html';">
+                <img class="headericons" id="userpfp" src="/stuff/icons/user.png" style="border-radius: 100%;" onclick="window.location.href='/profile/';">
+            </div>
+        </div>
+        <canvas id="canvas"></canvas>
+        <img id="cornerimage" src="/stuff/themes/teto/teto.png"></img>
+        <div id="lowtaperfade"></div>
+        <div id="teacher-setup-dialogs-container"></div>
+        <div class="rizzpopup">
+          <div id="roddyrichesbox">
+            <div id="roddydihbar">
+              <div>
+                <img id="editbio" class="headericons" src="/stuff/icons/close.svg" onclick="closescreen('0');">
+              </div>
+            </div>
+            <h5>share</h5>
+              <p id="account-info">wanna share your profile? copy the link below, send it to whereever, and anyone will be able to see your profile!</p>
+              <input width="100px" id="usersharelink" value="" disabled /> 
+              <button id="linkmaker" class="smallbutton" onclick="copyToClipboard()">copy link</button>
+              <br>
+              <button id="frogbar" class="smallbutton" onclick="openscreen('5');">frog.bar</button>
+          </div>
+        </div>
+        <div class="rizzpopup">
+          <div id="roddyrichesbox">
+            <div id="roddydihbar">
+              <div>
+                <img id="editbio" class="headericons" src="/stuff/icons/close.svg" onclick="closescreen('1');">
+              </div>
+            </div>
+            <h5>edit</h5>
+              <input type="file" class="smallinput" id="imageInput" name="image" accept="image/*" required>
+              <button class="smallbutton" onclick="changepublicimage();">save</button>
+              <br>
+              <input id="nameinput" class="smallinput" required placeholder="enter in a new name!">
+              <button class="smallbutton" onclick="changepublicname();">save</button>
+              <h2 id="user-name"></h2>
+              <div id="bio-section" >
+                <textarea id="bio-input" placeholder="describe yourself with a bio!" rows="4" cols="50"></textarea>
+                <br>
+                  <button class="smallbutton" onclick="updateBio()">update</button>
+              </div>
+          </div>
+        </div>  
+        <div class="rizzpopup">
+          <div id="roddyrichesbox">
+            <div id="roddydihbar">
+              <div>
+                <img id="editbio" class="headericons" src="/stuff/icons/close.svg" onclick="closescreen('2');">
+              </div>
+            </div>
+            <h5>customize</h5>
+              <h5>upload music</h5>
+              <p>wanna put music on your profile? upload your audio file here and have it play for everyone on your profile! (max file size is 10 mb)</p>
+              <form id="uploadForm">
+                <input type="file" class="smallinput" name="audio" accept="audio/*" required>
+                <button class="smallbutton" type="submit">upload</button>
+                <button class="smallbutton" id="delaudio" style="display: none;" onclick="deleteaudiourl()" >remove</button>
+              </form>
+              <button class="smallbutton" onclick="closescreen('2');openscreen('3');" >next page</button>
+              <div class="result" id="result"></div>
+              <div class="lds-roller" style="display: none;"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+          </div>
+        </div>
+        <div class="rizzpopup">
+          <div id="roddyrichesbox">
+            <div id="roddydihbar">
+              <div>
+                <img id="editbio" class="headericons" src="/stuff/icons/close.svg" onclick="closescreen('3');">
+              </div>
+            </div>
+            <h5>customize p2</h5>
+              <h5>theme</h5>
+              <p>self explanatory, sets the theme shown on your profile</p>
+              <select class="smallinput" id="selecttheme" style="height: 80px;" onchange="updateTheme(this.value)">
+                <option value="default">Default</option>
+                <option value="neru">The 3rd Baka</option>
+                <option value="miku">Miku Beam</option>
+                <option value="teto">Teto's Territory</option>
+                <option value="mexi">meximath</option>
+                <option value="truffled">Truffled</option>
+                <option value="purple-twilight">Purple Twilight</option>
+                <option value="sakura">Sakura</option>
+                <option value="pdidzy">Firey Frenzy</option>
+              </select>
+              <br>
+              <button class="smallbutton" onclick="closescreen('3');openscreen('2');" >prev page</button>
+              <button class="smallbutton" onclick="closescreen('3');openscreen('4');" >next page</button>
+          </div>
+        </div>
+        <div class="rizzpopup">
+          <div id="roddyrichesbox">
+            <div id="roddydihbar">
+              <div>
+                <img id="editbio" class="headericons" src="/stuff/icons/close.svg" onclick="closescreen('4');">
+              </div>
+            </div>
+            <h5>customize p3</h5>
+              <h5>particles</h5>
+              <p>self explanatory, sets the particles shown on your profile</p>
+              <select class="smallinput" id="selectparticles" style="height: 80px;" onchange="updateParticles(this.value)">
+                <option value="default">Default</option>
+                <option value="neru">The 3rd Baka</option>
+                <option value="miku">Miku Beam</option>
+                <option value="teto">Teto's Territory</option>
+                <option value="mexi">MexiMath</option>
+                <option value="truffled">Truffled</option>
+                <option value="purple-twilight">Purple Twilight</option>
+                <option value="sakura">Sakura</option>
+                <option value="pdidzy">Firey Frenzy</option>
+              </select>
+              <br>
+              <button class="smallbutton" onclick="closescreen('4');openscreen('3');" >prev page</button>
+              <button class="smallbutton" onclick="closescreen('4');openscreen('8');" >next page</button>
+          </div>
+        </div>
+        <div class="rizzpopup">
+          <div id="roddyrichesbox">
+            <div id="roddydihbar">
+              <div>
+                <img id="editbio" class="headericons" src="/stuff/icons/close.svg" onclick="closescreen('5');">
+              </div>
+            </div>
+            <h5>frog.bar links</h5>
+            <p>allows you to make a path on frog.bar like frog.bar/example</p>
+            <p>enter the path you want below!</p>
+            <div style="display: flex; justify-content: center;">
+            <select id="domainselect" style="height: 80px;" class="smallinput">
+              <option value="frog.bar">frog.bar</option>
+              <option value="miku.hair">miku.hair</option>
+              <option value="teto.win">teto.win</option>
+              <option value="neru.cc">neru.cc</option>
+              <option value="vocaloid.pro">vocaloid.pro</option>
+              <option value="glock.my">glock.my</option>
+              <option value="tuff.hair">tuff.hair</option>
+              <option value="edgy.blog">edgy.blog</option>
+              <option value="soloo.fun">soloo.fun</option>
+            </select>
+            <p>/</p>
+            <input id="frogbarinput" class="smallinput" required placeholder="something...">
+            </div>
+            <button class="smallbutton" onclick="claimlink();" >claim</button>
+              <br>
+          </div>
+        </div>
+        <div class="rizzpopup">
+          <div id="roddyrichesbox">
+            <div id="roddydihbar">
+              <div>
+                <img id="editbio" class="headericons" src="/stuff/icons/close.svg" onclick="closescreen('6');">
+              </div>
+            </div>
+            <h5>WARNING!</h5>
+            <p>are you sure you want to save your data to the cloud?</p>
+            <p>ALL data will be overwritten/deleted!</p>
+            <p>note: no unity game data will be saved/loaded</p>
+            <button class="smallbutton" id="savedatabutton" onclick="savelocalstorage();">save</button>
+              <br>
+          </div>
+        </div>
+        <div class="rizzpopup">
+          <div id="roddyrichesbox">
+            <div id="roddydihbar">
+              <div>
+                <img id="editbio" class="headericons" src="/stuff/icons/close.svg" onclick="closescreen('7');">
+              </div>
+            </div>
+            <h5>WARNING!</h5>
+            <p>are you sure you want to load your data from the cloud?</p>
+            <p>ALL data on this link will be overwritten/deleted!</p>
+            <p>note: no unity game data will be saved/loaded</p>
+            <button class="smallbutton" id="loaddatabutton" onclick="loadlocalstorage();">load</button>
+              <br>
+          </div>
+        </div>
+        <div class="rizzpopup">
+          <div id="roddyrichesbox">
+            <div id="roddydihbar">
+              <div>
+                <img id="editbio" class="headericons" src="/stuff/icons/close.svg" onclick="closescreen('8');">
+              </div>
+            </div>
+            <h5>oneko</h5>
+            <p>oneko is a cat that follows your mouse. read more <a href="https://github.com/adryd325/oneko.js" target="_blank">here.</a></p>
+            <select class="smallinput" id="toggleoneko" style="height: 80px;" onchange="toggleoneko(this.value)">
+                <option value="positive">enabled</option>
+                <option value="negative">disabled</option>
+              </select>
+              <br>
+            <button class="smallbutton" onclick="closescreen('8');openscreen('4');" >prev page</button>
+              <br>
+          </div>
+        <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-auth.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-database.js"></script>
+        <script src="/stuff/js/dompurify.min.js"></script>
+        <script>
+          // Your web app's Firebase configuration
+          var firebaseConfig = {
+            apiKey: "AIzaSyAydynhitaENUPOr8S-glDFflJMZCZbZYY",
+            databaseURL: "https://nfgrhtaer4wt4yh4r-default-rtdb.firebaseio.com",
+            authDomain: "nfgrhtaer4wt4yh4r.firebaseapp.com",
+            projectId: "nfgrhtaer4wt4yh4r",
+            storageBucket: "nfgrhtaer4wt4yh4r.appspot.com",
+            messagingSenderId: "741433768105",
+            appId: "1:741433768105:web:fad81fc01ccb2fddc951b8"
+          };
+    
+          firebase.initializeApp(firebaseConfig);
+      
+    
+          const auth = firebase.auth();
+          const database = firebase.database();
+      
+    
+          function googleSignIn() {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            auth.signInWithPopup(provider)
+              .then((result) => {
+    
+                const user = result.user;
+                console.log('User:', user);
+                storeUserInfo(user);
+                displayUserProfile(user);
+                document.getElementById('logout').style.display = 'inline';
+    
+              }).catch((error) => {
+          if (error.code === 'auth/user-disabled') {
+            document.getElementById('skeebeedeebanned').style.display = 'inline';
+          } else {
+            console.error('Error during sign-in:', error);
+          }
+              });
+          }
+          
+    
+    function getCurrentTime() {
+      const now = new Date();
+      const hours = now.getHours();
+      const minutes = now.getMinutes().toString().padStart(2, '0');
+      const seconds = now.getSeconds().toString().padStart(2, '0');
+      const period = hours >= 12 ? 'PM' : 'AM';
+      const formattedHours = (hours % 12 || 12).toString().padStart(2, '0');
+    
+      return `${formattedHours}-${minutes}-${seconds}-${period}`;
+    }
+    
+    
+    function setTheme(theme) {
+      var styleTag = document.getElementById("theme-style");
+      if (!styleTag) {
+        styleTag = document.createElement("style");
+        styleTag.id = "theme-style";
+        document.body.appendChild(styleTag);
+      }
+    
+      var tab = localStorage.getItem("tab");
+    
+      if (tab) {
+        try {
+          var tabData = JSON.parse(tab);
+        } catch {
+          var tabData = {};
+        }
+      } else {
+        var tabData = {};
+      }
+    
+      if (theme) {
+        tabData.theme = theme;
+      } else {
+        delete tabData.theme;
+      }
+    
+      localStorage.setItem("tab", JSON.stringify(tabData));
+    }
+    
+    function storeUserInfo(user) {
+            const userRef = database.ref('users/' + user.uid);
+            userRef.once('value').then((snapshot) => {
+              if (!snapshot.exists()) {
+                userRef.set({
+                  displayName: user.displayName,
+                  photoURL: user.photoURL,
+                  bio: "Describe yourself with a bio!",
+                  theme: "default",
+                  badge: "none",
+                }).then(() => {
+                  console.log('User info stored successfully with default bio');
+                  setTheme('default');
+                  window.location.reload();
+                }).catch((error) => {
+                  console.error('Error storing user info:', error);
+                });
+                
+              } else {
+                const userData = snapshot.val();
+                console.log('User profile already exists');
+                window.location.reload();
+              }
+            }).catch((error) => {
+              console.error('Error checking user profile:', error);
+              alert('Error checking user profile:', error);
+            });
+    }
+      function saveindexeddb(){
+        exportIndexedDB()
+  .then(url => {
+    if (url) {
+      console.log('Export completed. File available at:', url);
+      const user = auth.currentUser;
+            const userRef = database.ref('indexeddb/' + user.uid);
+            if (user) {
+                  userRef.set(url)
+            .then(() => {
+                console.log('LocalStorage data saved to Firebase successfully.');
+                alert("saved data successfully!")
+                window.location.reload()
+            })
+            .catch((error) => {
+                console.error('Error saving LocalStorage data to Firebase:', error);
+            })};
+    }
+  })
+  .catch(error => {
+    console.error('Export failed:', error);
+  });
+      }
+          function savelocalstorage() {
+            document.getElementById("savedatabutton").innerText = "..."
+            document.getElementById("savedatabutton").disabled = true
+            const localStorageData = {};
+    
+            for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            const sanitizedKey = sanitizeKey(key);
+            localStorageData[sanitizedKey] = localStorage.getItem(key);
+        }
+    function sanitizeKey(key) {
+        return key.replace(/\./g, '_dot_')
+                  .replace(/#/g, '_hash_')
+                  .replace(/\$/g, '_dollar_')
+                  .replace(/\//g, '_slash_')
+                  .replace(/\[/g, '_leftBracket_')
+                  .replace(/\]/g, '_rightBracket_');
+    }
+    
+    
+            const user = auth.currentUser;
+            const userRef = database.ref('localstorage/' + user.uid);
+            const dbRef2 = database.ref('users/' + auth.currentUser.uid + "/indexdb");
+            if (user) {
+              const storagethingy = localStorageData
+                  userRef.set(localStorageData)
+            .then(() => {
+                console.log('LocalStorage data saved to Firebase successfully.');
+                saveindexeddb()
+            })
+            .catch((error) => {
+                console.error('Error saving LocalStorage data to Firebase:', error);
+            });
+    }
+    
+              then(() => {
+                console.log('localstorage set!');
+                window.location.href = '/profile/';
+              }).catch((error) => {
+                console.error('error setting localstorage:', error);
+                alert('error setting localstorage:', error);
+              });
+            } 
+          function loadindexeddb(){
+      const user = auth.currentUser;
+            const dbRef = database.ref('indexeddb/' + user.uid);
+            dbRef.once('value')
+        .then((snapshot) => {
+            const data = snapshot.val();
+            console.log(data)
+            importIndexedDB(`${data}`)
+            console.log('indexeddb data loaded from Firebase successfully.');
+        })
+        .catch((error) => {
+            console.error('Error loading indexeddb data from Firebase:', error);
+        });
+      }
+    
+          function loadlocalstorage(user) {
+            document.getElementById("loaddatabutton").innerText = "..."
+            document.getElementById("loaddatabutton").disabled = true
+            const dbRef = database.ref('localstorage/' + auth.currentUser.uid);
+            const dbRef2 = database.ref('users/' + auth.currentUser.uid + "/indexdb");
+            function desanitizeKey(key) {
+        return key.replace(/_dot_/g, '.')
+                  .replace(/_hash_/g, '#')
+                  .replace(/_dollar_/g, '$')
+                  .replace(/_slash_/g, '/')
+                  .replace(/_leftBracket_/g, '[')
+                  .replace(/_rightBracket_/g, ']');
+    }
+    
+    dbRef.once('value')
+        .then((snapshot) => {
+            const data = snapshot.val();
+            for (const sanitizedKey in data) {
+                const key = desanitizeKey(sanitizedKey);
+                localStorage.setItem(key, data[sanitizedKey]);
+            }
+            console.log('LocalStorage data loaded from Firebase successfully.');
+            loadindexeddb()
+        })
+        .catch((error) => {
+            console.error('Error loading LocalStorage data from Firebase:', error);
+        });
+    
+          }
+    
+          firebase.database.enableLogging(true);
+      
+          function signOut() {
+            auth.signOut().then(() => {
+              document.getElementById('big-profile-pic').src = '';
+              console.log('User signed out.');
+            }).catch((error) => {
+              console.error('Error during sign-out:', error);
+            });
+          }
+          function openscreen(num) {
+            document.getElementsByClassName('rizzpopup')[num].style.opacity = "1";
+            document.getElementsByClassName('rizzpopup')[num].style.visibility = "visible";
+          }
+          function closescreen(num) {
+            document.getElementsByClassName('rizzpopup')[num].style.opacity = "0";
+            document.getElementsByClassName('rizzpopup')[num].style.visibility = "hidden";
+          }
+          function claimlink() {
+            let frogbarinputval = document.getElementById("frogbarinput").value
+            let frogbardomainval = document.getElementById("domainselect").value.trim().toLowerCase();
+            if (frogbarinputval == null){
+              alert('input something to claim!')
+              return
+            }
+            firebase.auth().currentUser.getIdToken(true).then(token => {
+  fetch('https://frog.bar/claim', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer ' + token,
+      'Content-Type': 'application/json',
+    },
+          body: JSON.stringify({
+        path: frogbarinputval,
+        domain: frogbardomainval || 'frog.bar'
+      })
+  })
+  .then(res => res.json())
+    .then(data => {
+      console.log(data);
+      if (data.success) {
+        setfrogbarurl("https://" + frogbardomainval + "/" + frogbarinputval.trim().toLowerCase())
+      } else {
+        alert('error: ' + (data.error || 'unknown'));
+      }
+    });
+});
+          }
+          function displayUserProfile(user) {
+  if (user) {
+    const userUid = user.uid;
+    const usersharelink = window.location + "?useruid=" + userUid;
+    const userRef = database.ref('users/' + userUid);
+
+    userRef.once('value').then((snapshot) => {
+      if (snapshot.exists()) {
+        const userData = snapshot.val();
+        document.getElementById('big-profile-pic').src = userData.photoURL;
+        document.getElementById('user-name').textContent = userData.displayName;
+        if (userData.frogbarlink) {
+          document.getElementById('usersharelink').value = userData.frogbarlink || usersharelink;
+        }
+        if (userData.hasaudio === 'yes') {
+          document.getElementById('delaudio').style = '';
+        } else {
+          console.log('audio doesnt exist');
+        }
+        document.getElementById('bio-input').value = userData.bio || "describe yourself with a bio!";
+        document.getElementById('selecttheme').value = userData.theme || "default";
+        document.getElementById('selectparticles').value = userData.particles || "default";
+        document.getElementById('toggleoneko').value = userData.oneko || "negative";
+      } else {
+        const userData = snapshot.val();
+        document.getElementById('bio-input').value = userData.bio || "describe yourself with a bio!";
+        document.getElementById('selecttheme').value = userData.theme || "default";
+        document.getElementById('selectparticles').value = userData.particles || "default";
+        document.getElementById('toggleoneko').value = userData.oneko || "negative";
+      }
+    }).catch((error) => {
+      console.error('Error checking user profile:', error);
+    });
+              const profilePicUrl = user.photoURL;
+              document.getElementById('userpfp').src = profilePicUrl;
+              document.getElementById('logout').style.display = 'visible';
+              document.getElementById('linkmaker').style.display = 'visible';
+              document.getElementById('signin').style.display = 'none';
+              document.getElementById('user-info').style = null
+              document.getElementById('user-name').textContent = "loading data..."
+              document.getElementById('uid').textContent = userUid;
+              document.getElementById('usersharelink').value = usersharelink;
+            }
+          }
+          document.getElementById('uploadForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const formData = new FormData();
+      const fileInput = document.getElementsByClassName('smallinput')[2];
+      const spinner = document.getElementsByClassName('lds-roller')[0];
+      spinner.style = '';
+      formData.append('audio', fileInput.files[0]);
+
+      try {
+        const response = await fetch('/upload', {
+          method: 'POST',
+          body: formData
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          const audiolink = data.url
+          const skibidilink = audiolink.replace(window.location.origin, '');
+          document.getElementById('result').innerHTML = `<p>file upload successful!</p>`;
+          setaudiourl(skibidilink);
+        } else {
+          document.getElementById('result').innerHTML = `<p>error.</p>`;
+          spinner.style = 'display: none;';
+        }
+      } catch (error) {
+        document.getElementById('result').innerHTML = `<p>faliure.</p>`;
+        spinner.style = 'display: none;';
+      }
+    });
+    function setaudiourl(value) {
+        const user = auth.currentUser;
+        if (user) {
+          const userRef = database.ref('users/' + user.uid);
+          userRef.update({
+            hasaudio: 'yes',
+            audiourl: value
+          }).then(() => {
+            console.log('done!');
+            alert('done!');
+            window.location.reload()
+          }).catch((error) => {
+            console.error('Error updating audio:', error);
+            alert('Error updating audio:', error);
+          });
+        } else {
+          console.error('No user is signed in');
+          alert('No user is signed in');
+        }
+      }
+
+      function deleteaudiourl() {
+        const user = auth.currentUser;
+        if (user) {
+          const userRef = database.ref('users/' + user.uid);
+          userRef.update({
+            hasaudio: null,
+            audiourl: null
+          }).then(() => {
+            console.log('done!');
+            alert('done!');
+            window.location.reload()
+          }).catch((error) => {
+            console.error('error deleting audio:', error);
+            alert('error deleting audio:', error);
+          });
+        } else {
+          console.error('No user is signed in');
+          alert('No user is signed in');
+        }
+      }
+          function setfrogbarurl(value) {
+        const user = auth.currentUser;
+        if (user) {
+          const userRef = database.ref('users/' + user.uid);
+          userRef.update({
+            frogbarlink: value
+          }).then(() => {
+            console.log('done!');
+            alert('done!');
+            window.location.reload()
+          }).catch((error) => {
+            console.error('Error updating frogbar:', error);
+            alert('Error updating frogbar:', error);
+          });
+        } else {
+          console.error('No user is signed in');
+          alert('No user is signed in');
+        }
+      }
+      function updateTheme(theme) {
+  const user = auth.currentUser;
+  if (user) {
+    const userRef = database.ref('users/' + user.uid);
+    userRef.update({
+      theme: theme
+    }).then(() => {
+      console.log('nice!');
+      window.location.reload();
+    }).catch((error) => {
+      alert.error('not so tuff error:', error);
+    });
+  } else {
+    console.error('no');
+  }
+}
+function updateParticles(particles) {
+  const user = auth.currentUser;
+  if (user) {
+    const userRef = database.ref('users/' + user.uid);
+    userRef.update({
+      particles: particles
+    }).then(() => {
+      console.log('nice!');
+      window.location.reload();
+    }).catch((error) => {
+      alert.error('not so tuff error:', error);
+    });
+  } else {
+    console.error('no');
+  }
+}
+function toggleoneko(verdict) {
+  const user = auth.currentUser;
+  if (user) {
+    const userRef = database.ref('users/' + user.uid);
+    userRef.update({
+      oneko: verdict
+    }).then(() => {
+      console.log('nice!');
+      window.location.reload();
+    }).catch((error) => {
+      alert.error('not so tuff error:', error);
+    });
+  } else {
+    console.error('no');
+  }
+}
+          function changepublicname() {
+        const nameinputrizz = document.getElementById('nameinput').value;
+        const user = auth.currentUser;
+        const userRef = database.ref('users/' + user.uid);
+        console.log('gyatt');
+        userRef.update({
+          displayName: nameinputrizz,
+        }).then(() => {
+          console.log('sigmaed EVERYWHERE!');
+          window.location.reload()
+        }).catch((error) => {
+          console.error('Error storing user info:', error);
+        });
+      }
+  
+      function changepublicimage() {
+        const user = auth.currentUser;
+        const userRef = database.ref('users/' + user.uid);
+        console.log('gyatt');
+        let reader = new FileReader();
+        let isReaderBusy = false;
+
+        const fileInput = document.getElementById('imageInput').files[0];
+            const output = document.getElementById('base64Output');
+
+            if (!fileInput) {
+                alert("give me an image first.");
+                return;
+            }
+            if (isReaderBusy) {
+                alert("wait monkey!!1!11111");
+                return;
+            }
+
+            isReaderBusy = true;
+
+            reader.onloadend = function () {
+                const base64String = reader.result;
+                console.log(base64String);
+                userRef.update({
+          photoURL: base64String
+        }).then(() => {
+          console.log('sigmaed EVERYWHERE!');
+          alert('sigmaed EVERYWHERE!')
+          window.location.reload()
+        }).catch((error) => {
+          console.error('Error storing user info:', error);
+        });
+                isReaderBusy = false;
+            };
+
+            reader.onerror = function () {
+                alert("an error occoured...");
+                isReaderBusy = false;
+            };
+
+            reader.readAsDataURL(fileInput);
+      }
+  
+
+      function updateBio() {
+        const user = auth.currentUser;
+        if (user) {
+          const bioInput = document.getElementById('bio-input').value;
+          const userRef = database.ref('users/' + user.uid);
+          const sanitizedBio = DOMPurify.sanitize(bioInput, { ALLOWED_TAGS: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'style'] });
+          userRef.update({
+            bio: sanitizedBio
+          }).then(() => {
+            console.log('Bio updated successfully');
+            window.location.href = '/profile/';
+          }).catch((error) => {
+            console.error('Error updating bio:', error);
+            alert('Error updating bio:', error);
+          });
+        } else {
+          console.error('No user is signed in');
+          alert('No user is signed in');
+        }
+      }
+          function share(){
+            document.getElementsByClassName('rizzpopup')[0].style.opacity = "1";
+            document.getElementsByClassName('rizzpopup')[0].style.visibility = "visible";
+          }
+          function copyToClipboard() {
+                  var inputField = document.getElementById("usersharelink");
+              
+                  if (navigator.clipboard) {
+                      navigator.clipboard.writeText(inputField.value).then(function() {
+                        document.getElementById("linkmaker").innerText = "copied!";
+                        setTimeout(function() {
+                          document.getElementById("linkmaker").innerText = "copy link";
+                        }, 1000);
+                      }).catch(function(err) {
+                          console.error('Could not copy text: ', err);
+                      });
+                  } else {
+                      inputField.select();
+                      inputField.setSelectionRange(0, 99999);
+                      document.execCommand("copy");
+                  }
+              }
+              
+    
+          async function fetchUserInfo(uid) {
+            document.getElementById('user-info').style = null
+            try {
+            document.getElementById('user-name').textContent = 'loading profile...';
+            document.getElementById('big-profile-pic').src = '/stuff/icons/user.png';
+              const userRef = database.ref('users/' + uid);
+              userRef.once('value').then((snapshot) => {
+                if (snapshot.exists()) {
+                  document.getElementById('signin').style.display = 'none';
+                  document.getElementById('header').style.top = "-100px"
+                  document.getElementById('footer').style.bottom = "-100px"
+                  document.getElementById('menubuttons').style = null
+                  setTimeout(function(){
+                    document.getElementById("headerandfooterbox").append(document.getElementById("header"))
+                    document.getElementById("headerandfooterbox").append(document.getElementById("footer"))
+                  }, 500)
+                  const userData = snapshot.val();
+                  if (userData.oneko === "positive"){
+                    var onekojs = document.createElement('script')
+                    onekojs.src = "/stuff/js/oneko.js"
+                    document.head.appendChild(onekojs)
+                  }
+                  document.querySelector("link[rel='icon']").href = userData.photoURL || '/stuff/logo.png';
+                  document.getElementById('big-profile-pic').src = userData.photoURL || '';
+                  document.getElementById('user-name').textContent = userData.displayName;
+                  document.getElementById('info-user-bio').style = null
+                  document.getElementById('info-user-bio').innerText = userData.bio ? userData.bio : 'set this bio to whatever you want in your profile settings!';
+                  document.title = userData.displayName + " on frogie's arcade";
+                  document.querySelector("meta[property='og:description']").content = userData.displayName + " on frogie's arcade";
+                  var theme = userData.theme
+                  var globaltheme = userData.globaltheme
+                  document.getElementById('theme-choice').style = null
+                    if (userData.theme === "default"){
+                      document.getElementById('theme-choice').textContent = 'My prefered theme is Default' || 'idk my prefered theme gang';
+                    }
+                    else if (userData.theme === "teto"){
+                      document.getElementById('theme-choice').textContent = "My prefered theme is Teto's Territory" || 'idk my prefered theme gang';
+                        var styleTag = document.getElementById("theme-style");
+      if (!styleTag) {
+        styleTag = document.createElement("style");
+        styleTag.id = "theme-style";
+        document.body.appendChild(styleTag);
+      }
+                        styleTag.innerHTML = "@import url('/stuff/themes/teto/teto.min.css')";
+                        document.getElementById('cornerimage').addEventListener('click', function() {
+                        document.getElementById('cornerimage').src = "/profile/teto.gif"
+                        setTimeout(function(){
+                          document.getElementById('cornerimage').src = "/stuff/themes/teto/teto.png"
+                        }, 5000)
+                      });
+                      }
+                    else if (userData.theme === "miku"){
+                      document.getElementById('theme-choice').textContent = 'My prefered theme is Miku Beam' || 'idk my prefered theme gang';
+                        var styleTag = document.getElementById("theme-style");
+      if (!styleTag) {
+        styleTag = document.createElement("style");
+        styleTag.id = "theme-style";
+        document.body.appendChild(styleTag);
+      }
+                        styleTag.innerHTML = "@import url('/stuff/themes/miku/miku.min.css')";
+                        document.getElementById('cornerimage').src = "/stuff/themes/miku/miku.png"
+                      }
+                    else if (userData.theme === "neru"){
+                      document.getElementById('theme-choice').textContent = 'My prefered theme is The 3rd Baka' || 'idk my prefered theme gang';
+                        var styleTag = document.getElementById("theme-style");
+      if (!styleTag) {
+        styleTag = document.createElement("style");
+        styleTag.id = "theme-style";
+        document.body.appendChild(styleTag);
+      }
+                        styleTag.innerHTML = "@import url('/stuff/themes/neru/neru.min.css";
+                        document.getElementById('cornerimage').src = "/stuff/themes/neru/neru.png"
+                      }
+                    else if (userData.theme === "szvy"){
+                      document.getElementById('theme-choice').textContent = 'My prefered theme is Szvy Central' || 'idk my prefered theme gang';
+                        var styleTag = document.getElementById("theme-style");
+      if (!styleTag) {
+        styleTag = document.createElement("style");
+        styleTag.id = "theme-style";
+        document.body.appendChild(styleTag);
+      }
+                        styleTag.innerHTML = "@import url('/stuff/themes/szvy/szvy.min.css";
+                      }
+                    else if (userData.theme === "mexi"){
+                      document.getElementById('theme-choice').textContent = 'My prefered theme is meximath' || 'idk my prefered theme gang';
+                        var styleTag = document.getElementById("theme-style");
+      if (!styleTag) {
+        styleTag = document.createElement("style");
+        styleTag.id = "theme-style";
+        document.body.appendChild(styleTag);
+      }
+                        styleTag.innerHTML = "@import url('/stuff/themes/mexi/mexi.min.css";
+                      }
+                    else if (userData.theme === "purple-twilight"){
+                      document.getElementById('theme-choice').textContent = 'My prefered theme is Purple Twilight' || 'idk my prefered theme gang';
+                        var styleTag = document.getElementById("theme-style");
+      if (!styleTag) {
+        styleTag = document.createElement("style");
+        styleTag.id = "theme-style";
+        document.body.appendChild(styleTag);
+      }
+                        styleTag.innerHTML = "@import url('/stuff/themes/purple/purple.min.css";
+                      }
+                    else if (userData.theme === "sakura"){
+                    document.getElementById('theme-choice').textContent = 'My prefered theme is Sakura' || 'idk my prefered theme gang';
+                        var styleTag = document.getElementById("theme-style");
+      if (!styleTag) {
+        styleTag = document.createElement("style");
+        styleTag.id = "theme-style";
+        document.body.appendChild(styleTag);
+      }
+                        styleTag.innerHTML = "@import url('/stuff/themes/sakura/sakura.min.css";
+                    }
+                    else if (userData.theme === "truffled"){
+                      document.getElementById('theme-choice').textContent = 'My prefered theme is Truffled' || 'idk my prefered theme gang';
+                        var styleTag = document.getElementById("theme-style");
+      if (!styleTag) {
+        styleTag = document.createElement("style");
+        styleTag.id = "theme-style";
+        document.body.appendChild(styleTag);
+      }
+                        styleTag.innerHTML = "@import url('/stuff/themes/truffled/truffled.min.css";
+                    }
+                    else if (userData.theme === "solo"){
+                      document.getElementById('theme-choice').textContent = 'My prefered theme is Solo Central' || 'idk my prefered theme gang';
+                        var styleTag = document.getElementById("theme-style");
+      if (!styleTag) {
+        styleTag = document.createElement("style");
+        styleTag.id = "theme-style";
+        document.body.appendChild(styleTag);
+      }
+                        styleTag.innerHTML = "@import url('/stuff/themes/solo/solo.min.css";
+                    }
+                    else if (userData.theme === "pdidzy"){
+                      document.getElementById('theme-choice').textContent = 'My prefered theme is Fiery Frenzy' || 'idk my prefered theme gang';
+                        var styleTag = document.getElementById("theme-style");
+      if (!styleTag) {
+        styleTag = document.createElement("style");
+        styleTag.id = "theme-style";
+        document.body.appendChild(styleTag);
+      }
+                        styleTag.innerHTML = "@import url('/stuff/themes/pdidzy/pdidzy.min.css";
+                    }
+                    else {
+                      document.getElementById('theme-choice').textContent = "my theme doesn't exist!";
+                    }
+    
+                    if (userData.badge === "owner"){
+                      document.getElementById('badge').style.display = 'inline';
+                      document.getElementById('badge').src = 'owner.png';
+                    }
+                    else if (userData.badge === "yt"){
+                      document.getElementById('badge').style.display = 'inline';
+                      document.getElementById('badge').src = 'yt.png';
+                    }
+                    else if (userData.badge === "pookie"){
+                      document.getElementById('badge').style.display = 'inline';
+                      document.getElementById('badge').src = 'friendship.png';
+                    }
+                    else if (userData.badge === "partner"){
+                      document.getElementById('badge').style.display = 'inline';
+                      document.getElementById('badge').src = 'partner.png';
+                    }
+                    else if (userData.badge === "ajh"){
+                      document.getElementById('badge').style.display = 'inline';
+                      document.getElementById('badge').src = 'stacy.png';
+                    }
+                    else if (userData.badge === "twinstartsdancing"){
+                      document.getElementById('badge').style.display = 'inline';
+                      document.getElementById('badge').src = 'teto.gif';
+                    }
+                    else if (userData.badge === "google"){
+                      document.getElementById('badge').style.display = 'inline';
+                      document.getElementById('badge').src = 'google.png';
+                      document.getElementById('badge').addEventListener('click', function() {
+                        window.open('/algebra.html?url=https://google.com')
+        });
+                    }
+                    else {
+                      console.log("no badges");
+                    }
+                    if (userData.hasaudio === 'yes'){
+                      
+                      function getBodyBackgroundColor() {
+      const body = document.body;
+      const bgColor = window.getComputedStyle(body).backgroundColor;
+      const rgb = bgColor.match(/\d+/g);
+      const hex = rgb ? `#${((1 << 24) + (parseInt(rgb[0]) << 16) + (parseInt(rgb[1]) << 8) + parseInt(rgb[2])).toString(16).slice(1).toUpperCase()}` : null;
+    
+      return hex;
+    }
+    
+    console.log(getBodyBackgroundColor());
+    const volumeControl = document.getElementById('volume-control');
+    volumeControl.style = null;
+    volumeControl.addEventListener('input', (e) => {
+      document.getElementById('enter-sound').volume = e.target.value;
+                });
+                          var audio = document.createElement('audio');
+                            audio.id = 'enter-sound';
+                            audio.src = userData.audiourl;
+                            audio.loop = true;
+                          var popup = document.createElement('div');
+                          popup.id = 'enter-popup';
+                          popup.innerText = 'click to enter...';
+                          popup.style.position = 'fixed';
+                          popup.style.top = '0';
+                          popup.style.left = '0';
+                          popup.style.width = '100%';
+                          popup.style.height = '100%';
+                          popup.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
+                          popup.style.color = 'white';
+                          popup.style.display = 'flex';
+                          popup.style.justifyContent = 'center';
+                          popup.style.backdropFilter = 'blur(20px)';
+                          popup.style.alignItems = 'center';
+                          popup.style.fontSize = '2em';
+                          popup.style.zIndex = '9999';
+                          popup.style.transition = 'all 0.3s ease';
+                          popup.style.fontFamily = 'Quicksand Bold';
+        
+                          document.body.appendChild(popup);
+                          document.body.appendChild(audio);
+        
+                          document.getElementById('enter-popup').addEventListener('click', function() {
+                            let enterPopup = document.getElementById('enter-popup');
+                            let enterSound = document.getElementById('enter-sound');
+    
+                            enterSound.play();
+                            enterPopup.style.transition = 'all 0.3s ease';
+                            enterPopup.style.opacity = '0';
+                            
+                            setTimeout(() => {
+                              enterPopup.style.display = 'none';
+                            }, 500); 
+                            document.getElementById('downloadAudio').style = null
+                            document.getElementById('downloadAudio').addEventListener('click', () => {
+                      const link = document.createElement('a');
+                      link.href = userData.audiourl;
+                      link.download = 'frogiesarcade_' + getCurrentTime() + '_' + uid + '.mp3';
+                      document.body.appendChild(link);
+                      link.click();
+                      document.body.removeChild(link);
+                  });
+                            const entersoundrizz = document.getElementById("enter-sound");
+            entersoundrizz.src = userData.audiourl;
+            entersoundrizz.load();
+            entersoundrizz.crossOrigin = "anonymous"; 
+            entersoundrizz.play();
+            var context = new AudioContext();
+            var src = context.createMediaElementSource(entersoundrizz);
+            var analyser = context.createAnalyser();
+        
+            var canvas = document.getElementById("canvas");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            var ctx = canvas.getContext("2d");
+        
+            src.connect(analyser);
+            analyser.connect(context.destination);
+        
+            analyser.fftSize = 256;
+        
+            var bufferLength = analyser.frequencyBinCount;
+            console.log(bufferLength);
+        
+            var dataArray = new Uint8Array(bufferLength);
+        
+            var WIDTH = canvas.width;
+            var HEIGHT = canvas.height;
+        
+            var barWidth = (WIDTH / bufferLength) * 2.5;
+            var barHeight;
+            var x = 0;
+        
+            function renderFrame() {
+              requestAnimationFrame(renderFrame);
+        
+              x = 0;
+        
+              analyser.getByteFrequencyData(dataArray);
+        
+              ctx.fillStyle = getBodyBackgroundColor()
+              ctx.fillRect(0, 0, WIDTH, HEIGHT);
+        
+              for (var i = 0; i < bufferLength; i++) {
+                barHeight = dataArray[i] * 1.5;
+                    if (userData.theme === "default"){
+                        var dar = 0;
+                        var dag = barHeight + (25 * (i/bufferLength))
+                        var dab = 50
+                    }
+                    else if (userData.theme === "teto"){
+                        var dar = barHeight + (25 * (i/bufferLength));
+                        var dag = 250 * (i/bufferLength);
+                        var dab = 50
+                      }
+                    else if (userData.theme === "miku"){
+                        var dar = 0;
+                        var dag = barHeight + (25 * (i/bufferLength))
+                        var dab = barHeight + (25 * (i/bufferLength))
+                      }
+                    else if (userData.theme === "neru"){
+                        var dar = barHeight + (4 * (i/bufferLength));
+                        var dag = barHeight + (4 * (i/bufferLength));
+                        var dab = 0;
+                      }
+                    else if (userData.theme === "szvy"){
+                        var dar = 157;
+                        var dag = 157;
+                        var dab = 201;
+                      }
+                    else if (userData.theme === "mexi"){
+                        var dar = 0;
+                        var dag = 0;
+                        var dab = barHeight + (4 * (i/bufferLength));
+                      }
+                    else if (userData.theme === "purple-twilight"){
+                        var dar = barHeight - 120;
+                        var dag = 0;
+                        var dab = barHeight + (4 * (i/bufferLength));
+                      }
+                    else if (userData.theme === "sakura"){
+                        var dar = 255
+                        var dag = 210
+                        var dab = 201
+                      }
+                    else if (userData.theme === "truffled"){
+                        var dar = 37
+                        var dag = 69
+                        var dab = 69
+                      }
+                    else if (userData.theme === "solo"){
+                        var dar = 0
+                        var dag = 153
+                        var dab = 255
+                      }
+                    else if (userData.theme === "pdidzy"){
+                        var dar = barHeight + (255 - 47);
+                        var dag = barHeight + (210 - 127);
+                        var dab = barHeight - (201 - 84);
+                      }
+                var r = dar;
+                var g = dag
+                var b = dab;
+        
+                ctx.fillStyle = "rgb(" + r + "," + g + "," + b + ")";
+                ctx.fillRect(x, HEIGHT - barHeight, barWidth, barHeight);
+        
+                x += barWidth + 1;
+              }
+            }
+            renderFrame();
+                        });
+          }
+                    var scriptTag = document.getElementById('pjsconfig');
+      if (userData.particles === "default"){
+        scriptTag = document.createElement('script');
+        scriptTag.id = 'pjsconfig';
+        scriptTag.src = "/app.js";
+        document.head.appendChild(scriptTag);
+      }
+      else if (userData.particles === "teto"){
+        scriptTag = document.createElement('script');
+        scriptTag.id = 'pjsconfig';
+        scriptTag.src = "/stuff/themes/teto/app.js";
+        document.head.appendChild(scriptTag);
+      }
+      else if (userData.particles === "miku"){
+        scriptTag = document.createElement('script');
+        scriptTag.id = 'pjsconfig';
+        scriptTag.src = "/stuff/themes/miku/app.js";
+        document.head.appendChild(scriptTag);
+      }
+      else if (userData.particles === "neru"){
+        scriptTag = document.createElement('script');
+        scriptTag.id = 'pjsconfig';
+        scriptTag.src = "/stuff/themes/neru/app.js";
+        document.head.appendChild(scriptTag);
+      }
+      else if (userData.particles === "szvy"){
+        scriptTag = document.createElement('script');
+        scriptTag.id = 'pjsconfig';
+        scriptTag.src = "/stuff/themes/szvy/app.js";
+        document.head.appendChild(scriptTag);
+      }
+      else if (userData.particles === "mexi"){
+        scriptTag = document.createElement('script');
+        scriptTag.id = 'pjsconfig';
+        scriptTag.src = "/stuff/themes/mexi/app.js";
+        document.head.appendChild(scriptTag);
+      }
+      else if (userData.particles === "purple-twilight"){
+        scriptTag = document.createElement('script');
+        scriptTag.id = 'pjsconfig';
+        scriptTag.src = "/stuff/themes/purple/app.js";
+        document.head.appendChild(scriptTag);
+      }
+      else if (userData.particles === "sakura"){
+        scriptTag = document.createElement('script');
+        scriptTag.id = 'pjsconfig';
+        scriptTag.src = "/stuff/themes/sakura/app.js";
+        document.head.appendChild(scriptTag);
+      }
+      else if (userData.particles === "truffled"){
+        scriptTag = document.createElement('script');
+        scriptTag.id = 'pjsconfig';
+        scriptTag.src = "/stuff/themes/truffled/app.js";
+        document.head.appendChild(scriptTag);
+      }
+      else if (userData.particles === "solo"){
+        scriptTag = document.createElement('script');
+        scriptTag.id = 'pjsconfig';
+        scriptTag.src = "/stuff/themes/solo/app.js";
+        document.head.appendChild(scriptTag);
+      }
+      else if (userData.particles === "pdidzy"){
+        scriptTag = document.createElement('script');
+        scriptTag.id = 'pjsconfig';
+        scriptTag.src = "/stuff/themes/pdidzy/app.js";
+        document.head.appendChild(scriptTag);
+      }
+      else if (userData.particles === "none"){
+        var particlesdiv = document.getElementById("particles-js");
+        document.body.removeChild(particlesdiv);
+      }
+      else {
+        scriptTag = document.createElement('script');
+        scriptTag.id = 'pjsconfig';
+        scriptTag.src = "/app.js";
+        document.head.appendChild(scriptTag);
+      }
+    
+                } else {
+                  console.error('No such user!');
+                  document.getElementById('big-profile-pic').src = 'user-notallowed.png';
+                  document.getElementById('user-name').textContent = 'user doesnt exist!';
+                  document.getElementById('user-info').style.display = 'flex';
+                }
+              }).catch((error) => {
+                console.error('Error fetching user info:', error);
+                document.getElementById('big-profile-pic').src = 'user-notallowed.png';
+                document.getElementById('user-name').textContent = 'something went wrong!';
+                document.getElementById('user-info').style.display = 'flex';
+                document.getElementById('signin').style.display = 'visible';
+              });
+            } catch (error) {
+              console.error('Error fetching user info:', error);
+              document.getElementById('big-profile-pic').src = 'user-notallowed.png';
+              document.getElementById('user-name').textContent = 'something went wrong!';
+                document.getElementById('user-info').style.display = 'flex';
+                document.getElementById('signin').style.display = 'visible';
+            }
+          }
+    
+          function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+          }
+      
+      
+          auth.onAuthStateChanged((user) => {
+            if (user) {
+              if (getQueryParam("useruid")){
+                console.log('loading other users profile...')
+              }
+              else{
+                displayUserProfile(user);
+              }
+            } else {
+              document.getElementById('big-profile-pic').src = '/stuff/icons/user.png';
+              document.getElementById('userpfp').src = '/stuff/icons/user.png';
+              document.getElementById('user-name').textContent = 'login to have a name!';
+              document.getElementById('logout').style.display = 'none';
+              document.getElementById('share').style.display = 'none';
+              document.getElementById('signin').style.display = 'inline';
+              document.getElementById('uid').textContent = 'uid not avaliable';
+              document.getElementById('usersharelink').style.display = 'none';
+              document.getElementById('account-info').style.display = 'none';
+              document.getElementById('linkmaker').style.display = 'none';
+              document.getElementById('editbio').style.display = 'none';
+              document.getElementById('pcustomization').style.display = 'none';
+              document.getElementById('locadlocalstorage').style.display = 'none';
+              document.getElementById('savelocalstorage').style.display = 'none';
+            }
+          });
+          document.addEventListener('DOMContentLoaded', () => {
+            const uid = getQueryParam('useruid');
+            if (uid) {
+              fetchUserInfo(uid);
+              document.getElementById('logout').style.display = 'none';
+              document.getElementById('share').style.display = 'none';
+              document.getElementById('signin').style.display = 'none';
+              document.getElementById('uid').style.display = 'none';
+              document.getElementById('user-info').style = 'none'
+              document.getElementById('totally-uid').style.display = 'none';
+              document.getElementById('usersharelink').style.display = 'none';
+              document.getElementById('account-info').style.display = 'none';
+              document.getElementById('linkmaker').style.display = 'none';
+              document.getElementById('editbio').style.display = 'none';
+              document.getElementById('pcustomization').style.display = 'none';
+              document.getElementById('locadlocalstorage').style.display = 'none';
+              document.getElementById('savelocalstorage').style.display = 'none';
+            }
+          });
+      
+        </script>
+        <script src="/stuff/js/particles.js"></script>
+        <script src="/app.js"></script>
+        <script>
+    function getprotocol(){
+    if (window.location.protocol === 'http:'){
+        return 'ws://'
+    }
+    else{
+        return 'wss://'
+    }
+}
+let socket
+function connectWebSocket() {
+    socket = new WebSocket(getprotocol() + window.location.host + '/api/onlineusers');
+
+    socket.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+    document.getElementById("online").innerText = `online users: ${data.users}`;
+    sessionStorage.setItem('onlineuserslocal',  data.users)
+};
+
+socket.onclose = () => {
+    console.warn(`attempting to get online users...`, event);
+    setTimeout(connectWebSocket, 5000);
+    document.getElementById("online").innerText = `online users: ${sessionStorage.setItem('onlineuserslocal',  data.users)}`;
+};
+
+socket.onerror = function(error) {
+        console.error(`WebSocket error:`, error);
+        webSocket.close();
+    };
+}
+connectWebSocket();
+function loadthething(){
+    const loadingScreen = document.getElementById('loading-screen');
+            setTimeout(function() {
+                loadingScreen.classList.add('fade-out');
+                setTimeout(function() {
+                    document.body.classList.remove('loading');
+                }, 100);
+            }, 100);
+        }
+document.getElementById('menubutton').addEventListener('click', function() {
+            var thebox = document.getElementById('headerandfooterbox');
+            var menubuttonbutton = document.getElementById('menubutton')
+            var menubuttonbutton2 = document.getElementById('menubutton2')
+            thebox.style.opacity = "1";
+            thebox.style.visibility = "visible";
+            document.getElementById('header').style.top = "6.5px"
+            document.getElementById('footer').style.bottom = "6.5px"
+            menubuttonbutton.style = "display:none"
+            menubuttonbutton2.style = null
+        });
+          document.getElementById('menubutton2').addEventListener('click', function() {
+            var thebox = document.getElementById('headerandfooterbox');
+            var menubuttonbutton = document.getElementById('menubutton')
+            var menubuttonbutton2 = document.getElementById('menubutton2')
+            document.getElementById('header').style.top = "-100px"
+            document.getElementById('footer').style.bottom = "-100px"
+            thebox.style.opacity = "0";
+            thebox.style.visibility = "hidden";
+            menubuttonbutton.style = null
+            menubuttonbutton2.style = "display:none"
+        });
+        </script>        
+    </body>
+</html>
