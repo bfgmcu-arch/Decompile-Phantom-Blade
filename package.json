@@ -5,7 +5,9 @@
 	"scripts": {
 		"dev": "cf dev",
 		"build": "cf build",
+		"build:ui": "node scripts/build-ui-worker.mjs",
 		"deploy": "cf deploy",
+		"deploy:ui": "cf deploy --prebuilt --mode production --force",
 		"check": "cf workers types && vp check",
 		"format": "vp fmt",
 		"test": "vp test",

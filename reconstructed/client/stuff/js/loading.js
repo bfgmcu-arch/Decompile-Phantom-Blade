@@ -47,8 +47,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const loadingScreen = document.getElementById('loading-screen');
     const messageforyou = document.getElementById('messageforyou');
     const randomtextstuff = [
-        "we are failing AP Research"
-        "Abdullah stop, do your work"
+        "we are failing AP Research",
+        "Abdullah stop, do your work",
         "Jake stop selling Santagrams or else"
     ];
     if (loadingScreen) {
