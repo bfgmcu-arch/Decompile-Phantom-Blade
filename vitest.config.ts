@@ -18,7 +18,11 @@ export default defineConfig({
 								},
 							});
 						}
-						if (url.pathname === "/" || url.pathname === "/calculus/nyc") {
+						if (
+							url.pathname === "/" ||
+							url.pathname === "/calculus/nyc" ||
+							url.pathname === "/stuff/selfhosted/buckshot-roulette/"
+						) {
 							return new Response("ui-ok", {
 								status: 200,
 								headers: { "x-frogie-served-by": "frogie-ui-worker" },
@@ -31,6 +35,13 @@ export default defineConfig({
 						return Response.json({ service: "realtime", path: url.pathname });
 					},
 					PROXY_SHARD_1(request) {
+						const range = request.headers.get("range");
+						if (range) {
+							return new Response("range:" + range, {
+								status: 206,
+								headers: { "x-frogie-proxy-shard": "1" },
+							});
+						}
 						return new Response("shard-1:" + new URL(request.url).pathname, {
 							status: 200,
 							headers: { "x-frogie-proxy-shard": "1" },

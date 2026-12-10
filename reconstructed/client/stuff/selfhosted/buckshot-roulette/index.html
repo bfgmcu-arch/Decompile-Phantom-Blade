@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+		<title>Buckshot Roulette</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	width: 100%;
+	height: 100%;
+}
+
+html, body {
+	background-color: #000;
+	color: #fff;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #000000;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+	box-sizing: border-box;
+	visibility: visible;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress {
+	display: block;
+	bottom: max(10%, calc(28px + env(safe-area-inset-bottom, 0px)));
+	width: min(520px, 75%);
+	margin: 0 auto;
+	accent-color: #9b3943;
+}
+
+#status-notice {
+	display: block;
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.4;
+	margin: 0 1.5rem;
+	max-width: min(560px, 88%);
+	overflow: hidden;
+	padding: 0.85rem 1.25rem;
+	text-align: center;
+	z-index: 10;
+	white-space: pre-wrap;
+}
+
+#webgl-banner {
+	display: none;
+	position: fixed;
+	top: max(12px, env(safe-area-inset-top, 0px));
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 9999;
+	background: rgba(91, 57, 67, 0.94);
+	border: 1px solid #9b3943;
+	border-radius: 8px;
+	color: #f3e8ea;
+	font-family: 'Noto Sans', Arial, sans-serif;
+	font-size: 14px;
+	padding: 10px 16px;
+	max-width: 90%;
+	text-align: center;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="GlitchesBuckshot-W-MPsupport.icon.png" />
+		<link rel="apple-touch-icon" href="GlitchesBuckshot-W-MPsupport.apple-touch-icon.png"/>
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="GlitchesBuckshot-W-MPsupport.png" alt="">
+			<progress id="status-progress" value="0" max="1000"></progress>
+			<div id="status-notice">Preparing streaming asset loader...</div>
+		</div>
+		<div id="webgl-banner">Restoring graphics context...</div>
+
+		<script>
+			const ASSET_BASE = '/stuff/selfhosted/buckshot-roulette/';
+			const WASM_FILE = 'GlitchesBuckshot-W-MPsupport.wasm';
+			const PCK_FILE = 'GlitchesBuckshot-W-MPsupport.pck';
+			const CHUNK_BYTE_SIZE = 19922944;
+			const LAST_CHUNK_BYTES = 7928680;
+			const SUB_PAGE_SIZE = 1048576; // 1 MiB (divides 19922944 into 19 exact pages)
+			const PAGES_PER_CHUNK = 19;
+			const WASM_TOTAL_BYTES = 39513091;
+			const PCK_TOTAL_BYTES = 725154664;
+			const WASM_PARTS = 2;
+			const PCK_PARTS = 37;
+			const TOTAL_PAGES = (PCK_PARTS - 1) * PAGES_PER_CHUNK + Math.ceil(LAST_CHUNK_BYTES / SUB_PAGE_SIZE);
+			const TOC_PAGE_INDEX = TOTAL_PAGES - 1;
+			const STALL_TIMEOUT_MS = 15000;
+
+			const isAppleTouch =
+				/\b(iPad|iPhone|iPod)\b/i.test(navigator.userAgent) ||
+				(/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+			const isConstrainedMemory =
+				isAppleTouch ||
+				navigator.maxTouchPoints > 1 ||
+				(typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 6);
+			const MAX_HOT_PAGES = isConstrainedMemory ? 24 : 96; // 24 MiB cap on iPad/mobile
+			const MAX_CANVAS_DPR = isConstrainedMemory ? 1 : 1.5;
+
+			// Reclaim storage from legacy 765 MB IndexedDB cache if present.
+			try {
+				if (typeof indexedDB !== 'undefined' && indexedDB.deleteDatabase) {
+					indexedDB.deleteDatabase('GodotStreamingCacheDB');
+				}
+			} catch {}
+
+			async function fetchBytesWithProgress(url, onDeltaBytes, attempts = 4) {
+				let lastErr;
+				for (let i = 0; i < attempts; i++) {
+					let attemptLoaded = 0;
+					let timerId = null;
+					const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+					const resetStallTimer = () => {
+						if (!controller) return;
+						if (timerId !== null) clearTimeout(timerId);
+						timerId = setTimeout(() => {
+							controller.abort(new Error(`Stalled downloading ${url}`));
+						}, STALL_TIMEOUT_MS);
+					};
+					try {
+						resetStallTimer();
+						const res = await fetch(url, {
+							credentials: 'same-origin',
+							signal: controller ? controller.signal : undefined,
+						});
+						if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${url}`);
+						if (!res.body || !res.body.getReader) {
+							const buf = new Uint8Array(await res.arrayBuffer());
+							attemptLoaded = buf.byteLength;
+							if (onDeltaBytes) onDeltaBytes(attemptLoaded);
+							return buf;
+						}
+						const contentLen = Number(res.headers.get('content-length')) || 0;
+						const reader = res.body.getReader();
+						if (contentLen > 0) {
+							const direct = new Uint8Array(contentLen);
+							let received = 0;
+							let overflowSlices = null;
+							while (true) {
+								resetStallTimer();
+								const { done, value } = await reader.read();
+								if (done) break;
+								if (value && value.byteLength > 0) {
+									attemptLoaded += value.byteLength;
+									if (onDeltaBytes) onDeltaBytes(value.byteLength);
+									if (!overflowSlices && received + value.byteLength <= direct.byteLength) {
+										direct.set(value, received);
+										received += value.byteLength;
+									} else {
+										if (!overflowSlices) {
+											overflowSlices = [direct.subarray(0, received)];
+										}
+										overflowSlices.push(value);
+										received += value.byteLength;
+									}
+								}
+							}
+							if (!overflowSlices) {
+								return received === direct.byteLength ? direct : direct.slice(0, received);
+							}
+							const merged = new Uint8Array(received);
+							let off = 0;
+							for (let s = 0; s < overflowSlices.length; s++) {
+								merged.set(overflowSlices[s], off);
+								off += overflowSlices[s].byteLength;
+								overflowSlices[s] = null;
+							}
+							return merged;
+						}
+						const slices = [];
+						let received = 0;
+						while (true) {
+							resetStallTimer();
+							const { done, value } = await reader.read();
+							if (done) break;
+							if (value && value.byteLength > 0) {
+								slices.push(value);
+								received += value.byteLength;
+								attemptLoaded += value.byteLength;
+								if (onDeltaBytes) onDeltaBytes(value.byteLength);
+							}
+						}
+						if (slices.length === 1) {
+							return slices[0];
+						}
+						const merged = new Uint8Array(received);
+						let off = 0;
+						for (let s = 0; s < slices.length; s++) {
+							merged.set(slices[s], off);
+							off += slices[s].byteLength;
+							slices[s] = null;
+						}
+						return merged;
+					} catch (err) {
+						if (attemptLoaded > 0 && onDeltaBytes) {
+							onDeltaBytes(-attemptLoaded);
+						}
+						lastErr = err;
+						if (i + 1 < attempts) {
+							await new Promise((r) => setTimeout(r, 500 * (i + 1)));
+						}
+					} finally {
+						if (timerId !== null) clearTimeout(timerId);
+					}
+				}
+				throw lastErr;
+			}
+
+			async function loadWasmBuffer(onBytes) {
+				let loadedBytes = 0;
+				const parts = new Array(WASM_PARTS);
+				if (isConstrainedMemory) {
+					for (let idx = 0; idx < WASM_PARTS; idx++) {
+						parts[idx] = await fetchBytesWithProgress(`${ASSET_BASE}${WASM_FILE}.part${idx + 1}`, (delta) => {
+							loadedBytes = Math.max(0, loadedBytes + delta);
+							if (onBytes) onBytes(loadedBytes, WASM_TOTAL_BYTES);
+						});
+					}
+				} else {
+					await Promise.all(
+						Array.from({ length: WASM_PARTS }, (_, idx) =>
+							fetchBytesWithProgress(`${ASSET_BASE}${WASM_FILE}.part${idx + 1}`, (delta) => {
+								loadedBytes = Math.max(0, loadedBytes + delta);
+								if (onBytes) onBytes(loadedBytes, WASM_TOTAL_BYTES);
+							}).then((bytes) => {
+								parts[idx] = bytes;
+							})
+						)
+					);
+				}
+				let actualTotal = 0;
+				for (let i = 0; i < WASM_PARTS; i++) {
+					actualTotal += parts[i].byteLength;
+				}
+				const combined = new Uint8Array(actualTotal);
+				let offset = 0;
+				for (let i = 0; i < WASM_PARTS; i++) {
+					combined.set(parts[i], offset);
+					offset += parts[i].byteLength;
+					parts[i] = null;
+				}
+				return combined;
+			}
+
+			function pageRequestUrl(pageIdx) {
+				const chunkIdx = Math.floor(pageIdx / PAGES_PER_CHUNK);
+				const subIdx = pageIdx % PAGES_PER_CHUNK;
+				const chunkLen = chunkIdx < PCK_PARTS - 1 ? CHUNK_BYTE_SIZE : LAST_CHUNK_BYTES;
+				const partStart = subIdx * SUB_PAGE_SIZE;
+				const partEnd = Math.min(chunkLen, partStart + SUB_PAGE_SIZE) - 1;
+				const suffix = String(chunkIdx + 1).padStart(2, '0');
+				return `${ASSET_BASE}${PCK_FILE}.part${suffix}?r=${partStart}-${partEnd}`;
+			}
+
+			function fetchPageSync(pageIdx) {
+				const url = pageRequestUrl(pageIdx);
+				let lastStatus = 0;
+				for (let attempt = 0; attempt < 3; attempt++) {
+					try {
+						const xhr = new XMLHttpRequest();
+						xhr.open('GET', url, false);
+						xhr.overrideMimeType('text/plain; charset=x-user-defined');
+						xhr.send(null);
+						lastStatus = xhr.status;
+						if (xhr.status >= 200 && xhr.status < 300) {
+							const text = xhr.responseText;
+							const len = text.length;
+							const out = new Uint8Array(len);
+							for (let i = 0; i < len; i++) {
+								out[i] = text.charCodeAt(i) & 0xff;
+							}
+							return out;
+						}
+					} catch {
+						// Retry transient network hiccup
+					}
+				}
+				throw new Error(`Sync page fetch failed (${lastStatus}) for ${url}`);
+			}
+
+			async function createRangePckVfs(onBytes) {
+				const pinnedPages = new Set([0, TOC_PAGE_INDEX]);
+				const hotPages = new Map();
+				const inflightPrefetch = new Set();
+				let bootLoaded = 0;
+
+				function storePage(pageIdx, bytes) {
+					if (hotPages.has(pageIdx)) {
+						hotPages.delete(pageIdx);
+					}
+					hotPages.set(pageIdx, bytes);
+					if (hotPages.size <= MAX_HOT_PAGES + pinnedPages.size) {
+						return;
+					}
+					for (const key of hotPages.keys()) {
+						if (hotPages.size <= MAX_HOT_PAGES + pinnedPages.size) break;
+						if (!pinnedPages.has(key)) {
+							hotPages.delete(key);
+						}
+					}
+				}
+
+				function prefetchAdjacent(nextIdx) {
+					if (
+						nextIdx < 0 ||
+						nextIdx >= TOTAL_PAGES ||
+						hotPages.has(nextIdx) ||
+						inflightPrefetch.has(nextIdx) ||
+						inflightPrefetch.size >= 1
+					) {
+						return;
+					}
+					inflightPrefetch.add(nextIdx);
+					fetch(pageRequestUrl(nextIdx), { credentials: 'same-origin' })
+						.then((res) => (res.ok ? res.arrayBuffer() : null))
+						.then((buf) => {
+							if (buf && !hotPages.has(nextIdx)) {
+								storePage(nextIdx, new Uint8Array(buf));
+							}
+						})
+						.catch(() => {})
+						.finally(() => {
+							inflightPrefetch.delete(nextIdx);
+						});
+				}
+
+				function getPageSync(pageIdx) {
+					const cached = hotPages.get(pageIdx);
+					if (cached) {
+						hotPages.delete(pageIdx);
+						hotPages.set(pageIdx, cached);
+						return cached;
+					}
+					const view = fetchPageSync(pageIdx);
+					storePage(pageIdx, view);
+					prefetchAdjacent(pageIdx + 1);
+					return view;
+				}
+
+				// Fetch only the 1 MiB header (page 0) and 588 KB PCK TOC (last page) before starting Godot.
+				const bootIndices = [0, TOC_PAGE_INDEX];
+				const bootExpected = SUB_PAGE_SIZE + (LAST_CHUNK_BYTES - (TOC_PAGE_INDEX % PAGES_PER_CHUNK) * SUB_PAGE_SIZE);
+				await Promise.all(
+					bootIndices.map((idx) =>
+						fetchBytesWithProgress(pageRequestUrl(idx), (delta) => {
+							bootLoaded = Math.max(0, bootLoaded + delta);
+							if (onBytes) onBytes(bootLoaded, bootExpected);
+						}).then((bytes) => {
+							storePage(idx, bytes);
+						})
+					)
+				);
+
+				return {
+					__chunkedVfs: true,
+					totalBytes: PCK_TOTAL_BYTES,
+					readInto(targetBuf, offset, length, position) {
+						let pos = position;
+						if (pos < 0 || pos >= PCK_TOTAL_BYTES || length <= 0) {
+							return 0;
+						}
+						let remaining = Math.min(length, PCK_TOTAL_BYTES - pos);
+						let writeOffset = offset;
+						let totalRead = 0;
+						while (remaining > 0) {
+							const pageIdx = Math.floor(pos / SUB_PAGE_SIZE);
+							if (pageIdx >= TOTAL_PAGES) break;
+							const pageOffset = pos - pageIdx * SUB_PAGE_SIZE;
+							const pageView = getPageSync(pageIdx);
+							const available = pageView.byteLength - pageOffset;
+							if (available <= 0) break;
+							const toCopy = remaining < available ? remaining : available;
+							targetBuf.set(pageView.subarray(pageOffset, pageOffset + toCopy), writeOffset);
+							pos += toCopy;
+							writeOffset += toCopy;
+							totalRead += toCopy;
+							remaining -= toCopy;
+						}
+						return totalRead;
+					},
+				};
+			}
+
+			window.__onBuckshotWebglLost = () => {
+				const banner = document.getElementById('webgl-banner');
+				if (banner) {
+					banner.style.display = 'block';
+					banner.textContent = 'WebGL context paused — waiting for graphics restore...';
+				}
+			};
+			window.addEventListener('webglcontextrestored', () => {
+				const banner = document.getElementById('webgl-banner');
+				if (banner) banner.style.display = 'none';
+			}, true);
+
+			async function injectEngineRuntimeScript(url, statusNotice) {
+				let jsLoaded = 0;
+				const jsBytes = await fetchBytesWithProgress(url, (delta) => {
+					jsLoaded = Math.max(0, jsLoaded + delta);
+					if (statusNotice && jsLoaded > 0) {
+						const kb = Math.min(274, Math.round(jsLoaded / 1024));
+						statusNotice.textContent = `Downloading engine controller (${kb} KB)...`;
+					}
+				});
+				if (statusNotice) statusNotice.textContent = 'Initializing engine controller...';
+				let code = new TextDecoder('utf-8').decode(jsBytes);
+
+				const origCopy = 'FS.writeFile(path,new Uint8Array(buffer))';
+				const vfsCopy =
+					'if(buffer&&buffer.__chunkedVfs){' +
+					'FS.writeFile(path,new Uint8Array(0));' +
+					'const vNode=FS.lookupPath(path).node;' +
+					'vNode.usedBytes=buffer.totalBytes;' +
+					'vNode.contents=null;' +
+					'const origAttr=vNode.node_ops.getattr;' +
+					'vNode.node_ops={...vNode.node_ops,getattr(node){const a=origAttr(node);a.size=node.usedBytes;a.blocks=Math.ceil(node.usedBytes/a.blksize);return a}};' +
+					'vNode.stream_ops={...vNode.stream_ops,' +
+					'llseek(stream,offset,whence){let pos=offset;if(whence===1)pos+=stream.position;else if(whence===2)pos+=stream.node.usedBytes;if(pos<0)throw new FS.ErrnoError(28);return pos},' +
+					'read(stream,buf,offset,length,position){return buffer.readInto(buf,offset,length,position)},' +
+					'mmap(stream,length,position,prot,flags){if(!FS.isFile(stream.node.mode))throw new FS.ErrnoError(43);if(length>16777216)throw new FS.ErrnoError(48);const ptr=mmapAlloc(length);if(!ptr)throw new FS.ErrnoError(48);const n=buffer.readInto(HEAPU8,ptr,length,position);if(n<length)HEAPU8.fill(0,ptr+n,ptr+length);return{ptr,allocated:true}}' +
+					'};' +
+					'}else if(buffer instanceof Uint8Array){' +
+					'FS.writeFile(path,buffer,{canOwn:true});' +
+					'}else{' +
+					'FS.writeFile(path,new Uint8Array(buffer));' +
+					'}';
+
+				if (!code.includes(origCopy)) {
+					throw new Error('Incompatible engine copy_to_fs layout');
+				}
+				code = code.replace(origCopy, vfsCopy);
+
+				const origDpr = 'getPixelRatio:function(){return GodotDisplayScreen.hidpi?window.devicePixelRatio||1:1}';
+				if (code.includes(origDpr)) {
+					code = code.replace(
+						origDpr,
+						`getPixelRatio:function(){return GodotDisplayScreen.hidpi?Math.min(window.devicePixelRatio||1,${MAX_CANVAS_DPR}):1}`
+					);
+				}
+
+				code = code.replace(
+					'alert("WebGL context lost, please reload the page")',
+					'(window.__onBuckshotWebglLost&&window.__onBuckshotWebglLost())'
+				);
+
+				// Execute inline directly (avoids Safari/iPadOS blob: script blocking or silent onload stalls).
+				const script = document.createElement('script');
+				script.textContent = code;
+				document.body.appendChild(script);
+				if (typeof Engine !== 'function') {
+					throw new Error('Engine controller did not initialize');
+				}
+			}
+
+			let loaderStarted = false;
+			async function bootBuckshot() {
+				if (loaderStarted) return;
+				loaderStarted = true;
+				const progressBar = document.getElementById('status-progress');
+				const statusNotice = document.getElementById('status-notice');
+				const statusOverlay = document.getElementById('status');
+
+				try {
+					statusNotice.textContent = 'Downloading engine controller...';
+					await injectEngineRuntimeScript(`${ASSET_BASE}GlitchesBuckshot-W-MPsupport.js`, statusNotice);
+					await launchGodotEngine(statusOverlay, progressBar, statusNotice);
+				} catch (err) {
+					console.error('[Buckshot Loader Error]', err);
+					statusNotice.style.display = 'block';
+					statusNotice.textContent = `Error initializing Buckshot Roulette:\n${err.message}`;
+				}
+			}
+
+			if (document.readyState === 'loading') {
+				window.addEventListener('DOMContentLoaded', bootBuckshot);
+			} else {
+				bootBuckshot();
+			}
+
+			async function launchGodotEngine(statusOverlay, progressBar, statusNotice) {
+				const GODOT_CONFIG = {
+					args: [],
+					canvasResizePolicy: 2,
+					emscriptenPoolSize: isConstrainedMemory ? 2 : 8,
+					ensureCrossOriginIsolationHeaders: false,
+					executable: `${ASSET_BASE}GlitchesBuckshot-W-MPsupport`,
+					experimentalVK: false,
+					fileSizes: {
+						[`${ASSET_BASE}${PCK_FILE}`]: PCK_TOTAL_BYTES,
+						[`${ASSET_BASE}${WASM_FILE}`]: WASM_TOTAL_BYTES,
+						'GlitchesBuckshot-W-MPsupport.pck': PCK_TOTAL_BYTES,
+						'GlitchesBuckshot-W-MPsupport.wasm': WASM_TOTAL_BYTES,
+					},
+					focusCanvas: true,
+					gdextensionLibs: [],
+					godotPoolSize: isConstrainedMemory ? 1 : 4,
+				};
+
+				const engine = new Engine(GODOT_CONFIG);
+				const missing = Engine.getMissingFeatures({ threads: false });
+				if (missing.length !== 0) {
+					throw new Error(
+						'The following features required to run Godot projects on the Web are missing:\n' +
+							missing.join('\n')
+					);
+				}
+
+				progressBar.max = 1000;
+				progressBar.value = 0;
+
+				const wasmTotalMb = (WASM_TOTAL_BYTES / (1024 * 1024)).toFixed(1);
+				statusNotice.textContent = `Downloading WebAssembly engine (0.0 / ${wasmTotalMb} MB)...`;
+				let lastWasmUiUpdate = 0;
+				let wasmBytes = await loadWasmBuffer((loaded, total) => {
+					const now = performance.now();
+					if (now - lastWasmUiUpdate > 120 || loaded >= total) {
+						lastWasmUiUpdate = now;
+						const pct = Math.min(1, loaded / total);
+						progressBar.value = Math.round(pct * 800);
+						const loadedMb = (loaded / (1024 * 1024)).toFixed(1);
+						statusNotice.textContent = `Downloading WebAssembly engine (${loadedMb} / ${wasmTotalMb} MB)...`;
+					}
+				});
+
+				const originalFetch = window.fetch;
+				window.fetch = function (input, init) {
+					const url = typeof input === 'string' ? input : input instanceof Request ? input.url : '';
+					if (url && url.endsWith(WASM_FILE) && wasmBytes) {
+						const payload = wasmBytes;
+						wasmBytes = null;
+						return Promise.resolve(
+							new Response(payload, {
+								status: 200,
+								statusText: 'OK',
+								headers: {
+									'Content-Type': 'application/wasm',
+									'Content-Length': String(payload.byteLength),
+								},
+							})
+						);
+					}
+					return originalFetch.call(this, input, init);
+				};
+
+				statusNotice.textContent = 'Initializing WebAssembly runtime...';
+				try {
+					await engine.init(`${ASSET_BASE}GlitchesBuckshot-W-MPsupport`);
+				} finally {
+					window.fetch = originalFetch;
+					wasmBytes = null;
+				}
+
+				statusNotice.textContent = 'Mounting package index...';
+				const vfsPack = await createRangePckVfs((loaded, total) => {
+					const pct = Math.min(1, loaded / total);
+					progressBar.value = 800 + Math.round(pct * 200);
+				});
+
+				statusNotice.textContent = 'Starting Buckshot Roulette...';
+				engine.copyToFS(PCK_FILE, vfsPack);
+
+				await engine.start({ args: ['--main-pack', PCK_FILE] });
+				statusOverlay.remove();
+			}
+		</script>
+	</body>
+</html>

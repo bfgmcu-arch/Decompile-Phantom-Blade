@@ -93,4 +93,18 @@ describe("FrogiesArcade multi-Worker gateway", () => {
 		expect(resp.status).toBe(200);
 		expect(["1", "2", "3", "4"]).toContain(resp.headers.get("x-frogie-proxy-shard"));
 	});
+
+	it("routes Buckshot Roulette entry HTML to UI_WORKER and caches range slices", async () => {
+		const entryResp = await exports.default.fetch(
+			"https://example.com/stuff/selfhosted/buckshot-roulette/",
+		);
+		expect(entryResp.status).toBe(200);
+		expect(entryResp.headers.get("x-frogie-served-by")).toBe("frogie-ui-worker");
+
+		const partResp = await exports.default.fetch(
+			"https://example.com/stuff/selfhosted/buckshot-roulette/GlitchesBuckshot-W-MPsupport.pck.part01?r=0-1048575",
+		);
+		expect(partResp.status).toBe(200);
+		expect(partResp.headers.get("cache-control")).toBe("public, max-age=604800, immutable");
+	});
 });

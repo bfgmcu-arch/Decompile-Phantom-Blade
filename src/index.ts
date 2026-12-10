@@ -39,6 +39,14 @@ function selectProxyShard(pathname: string, env: Env): Fetcher {
 	return shards[fnv1aHash(pathname) % shards.length];
 }
 
+function isBuckshotEntryPath(pathname: string): boolean {
+	return (
+		pathname === "/stuff/selfhosted/buckshot-roulette" ||
+		pathname === "/stuff/selfhosted/buckshot-roulette/" ||
+		pathname === "/stuff/selfhosted/buckshot-roulette/index.html"
+	);
+}
+
 function shouldCheckUiWorker(request: Request, pathname: string): boolean {
 	if (request.method !== "GET" && request.method !== "HEAD") {
 		return false;
@@ -47,7 +55,7 @@ function shouldCheckUiWorker(request: Request, pathname: string): boolean {
 		return false;
 	}
 	if (
-		pathname.startsWith("/stuff/selfhosted/") ||
+		(pathname.startsWith("/stuff/selfhosted/") && !isBuckshotEntryPath(pathname)) ||
 		pathname.startsWith("/cdn/") ||
 		pathname.startsWith("/apps/") ||
 		pathname in RELAY_SHARD_MAP
@@ -57,8 +65,29 @@ function shouldCheckUiWorker(request: Request, pathname: string): boolean {
 	return true;
 }
 
+function parseRangeQuery(rawRange: string | null): { start: number; end: number } | null {
+	if (!rawRange) {
+		return null;
+	}
+	const match = /^(\d+)-(\d+)$/.exec(rawRange);
+	if (!match) {
+		return null;
+	}
+	const start = Number(match[1]);
+	const end = Number(match[2]);
+	if (
+		!Number.isSafeInteger(start) ||
+		!Number.isSafeInteger(end) ||
+		end < start ||
+		end - start + 1 > 4 * 1024 * 1024
+	) {
+		return null;
+	}
+	return { start, end };
+}
+
 export default {
-	async fetch(request: Request, env: Env): Promise<Response> {
+	async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
 		const url = new URL(request.url);
 		const isReadMethod = request.method === "GET" || request.method === "HEAD";
 
@@ -92,6 +121,77 @@ export default {
 		}
 
 		const shard = selectProxyShard(url.pathname, env);
-		return shard.fetch(request);
+		const isBuckshotAsset = url.pathname.startsWith("/stuff/selfhosted/buckshot-roulette/");
+		const rangeSlice =
+			isReadMethod && isBuckshotAsset ? parseRangeQuery(url.searchParams.get("r")) : null;
+
+		if (rangeSlice) {
+			const edgeCache =
+				typeof caches !== "undefined" && "default" in caches ? caches.default : null;
+			const cacheKey = new Request(url.toString(), { method: "GET" });
+			if (edgeCache && request.method === "GET") {
+				const cached = await edgeCache.match(cacheKey);
+				if (cached) {
+					return cached;
+				}
+			}
+
+			const upstreamUrl = new URL(url.toString());
+			upstreamUrl.searchParams.delete("r");
+			const forwardHeaders = new Headers(request.headers);
+			forwardHeaders.set("range", `bytes=${rangeSlice.start}-${rangeSlice.end}`);
+			const upstreamRequest = new Request(upstreamUrl.toString(), {
+				method: request.method,
+				headers: forwardHeaders,
+			});
+			const shardResponse = await shard.fetch(upstreamRequest);
+			if (!shardResponse.ok) {
+				return shardResponse;
+			}
+
+			const headers = new Headers(shardResponse.headers);
+			headers.delete("content-range");
+			headers.set("content-type", "application/octet-stream");
+			headers.set("cache-control", "public, max-age=604800, immutable");
+			headers.set("accept-ranges", "bytes");
+
+			let sliceResponse: Response;
+			if (shardResponse.status === 206 || request.method === "HEAD") {
+				sliceResponse = new Response(shardResponse.body, {
+					status: 200,
+					headers,
+				});
+			} else {
+				const fullBuffer = new Uint8Array(await shardResponse.arrayBuffer());
+				const sliced = fullBuffer.subarray(rangeSlice.start, rangeSlice.end + 1);
+				headers.set("content-length", String(sliced.byteLength));
+				sliceResponse = new Response(sliced, {
+					status: 200,
+					headers,
+				});
+			}
+
+			if (edgeCache && request.method === "GET") {
+				ctx.waitUntil(edgeCache.put(cacheKey, sliceResponse.clone()));
+			}
+			return sliceResponse;
+		}
+
+		const shardResponse = await shard.fetch(request);
+		if (isReadMethod && shardResponse.ok && isBuckshotAsset) {
+			const headers = new Headers(shardResponse.headers);
+			if (/\.part\d+$/.test(url.pathname)) {
+				headers.set("cache-control", "public, max-age=604800, immutable");
+			} else if (/\.(js|png|wasm)$/.test(url.pathname)) {
+				headers.set("cache-control", "public, max-age=86400");
+			}
+			return new Response(shardResponse.body, {
+				status: shardResponse.status,
+				statusText: shardResponse.statusText,
+				headers,
+			});
+		}
+
+		return shardResponse;
 	},
 } satisfies ExportedHandler<Env>;
