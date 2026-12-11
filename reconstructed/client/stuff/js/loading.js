@@ -50,6 +50,7 @@ document.addEventListener('DOMContentLoaded', function() {
         "we are failing AP Research",
         "Abdullah stop, do your work",
         "Jake stop selling Santagrams or else"
+        "Jake you're a dead man"
     ];
     if (loadingScreen) {
         messageforyou.innerText = randomtextstuff[Math.floor(Math.random() * randomtextstuff.length)];
