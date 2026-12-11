@@ -1,5 +1,6 @@
 import { exports } from "cloudflare:workers";
-import { describe, expect, it } from "vite-plus/test";
+import { describe, expect, it, vi } from "vite-plus/test";
+import gatewayWorker from "../src/index";
 import uiWorker from "../workers/ui-worker/src/index";
 
 describe("FrogiesArcade multi-Worker gateway", () => {
@@ -106,5 +107,138 @@ describe("FrogiesArcade multi-Worker gateway", () => {
 		);
 		expect(partResp.status).toBe(200);
 		expect(partResp.headers.get("cache-control")).toBe("public, max-age=604800, immutable");
+	});
+
+	it("routes all fixed game entry pages to UI_WORKER", async () => {
+		const fixedPaths = [
+			"/stuff/selfhosted/pizzatower/",
+			"/stuff/selfhosted/fnf/",
+			"/stuff/selfhosted/survivorio/",
+			"/stuff/selfhosted/undertale/",
+			"/stuff/selfhosted/deltarune/",
+			"/stuff/selfhosted/mcpe/",
+			"/stuff/selfhosted/lbp/",
+			"/stuff/selfhosted/bartblast/",
+			"/stuff/selfhosted/Dogeminer2/",
+			"/stuff/selfhosted/danganronpa/",
+			"/cdn/projects/basketbros-io/",
+		];
+		for (const path of fixedPaths) {
+			const resp = await exports.default.fetch(`https://example.com${path}`);
+			expect(resp.status).toBe(200);
+			expect(resp.headers.get("x-frogie-served-by")).toBe("frogie-ui-worker");
+		}
+	});
+
+	it("rewrites /play/* to /stuff/selfhosted/Dogeminer2/* on proxy shard", async () => {
+		const resp = await exports.default.fetch("https://example.com/play/img/bg/bg1.jpg");
+		expect(resp.status).toBe(200);
+		expect(await resp.text()).toContain(":/stuff/selfhosted/Dogeminer2/img/bg/bg1.jpg");
+	});
+
+	it("adds COOP and COEP headers for /stuff/selfhosted/terraria/*", async () => {
+		const resp = await exports.default.fetch(
+			"https://example.com/stuff/selfhosted/terraria/index.html",
+		);
+		expect(resp.status).toBe(200);
+		expect(resp.headers.get("cross-origin-opener-policy")).toBe("same-origin");
+		expect(resp.headers.get("cross-origin-embedder-policy")).toBe("require-corp");
+	});
+
+	it("redirects /stuff/selfhosted/superautopets and proxies Super Auto Pets from itch.zone", async () => {
+		const redirResp = await exports.default.fetch(
+			"https://example.com/stuff/selfhosted/superautopets",
+			{ redirect: "manual" },
+		);
+		expect(redirResp.status).toBe(302);
+		expect(redirResp.headers.get("location")).toBe("/stuff/selfhosted/superautopets/");
+
+		const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementationOnce(async () => {
+			return new Response(
+				'<html><body>ok</body></html><script defer src="https://static.itch.io/htmlgame.js" type="text/javascript"></script>',
+				{
+					status: 200,
+					headers: {
+						"content-type": "text/html",
+						"x-frame-options": "SAMEORIGIN",
+					},
+				},
+			);
+		});
+		try {
+			const proxyResp = await exports.default.fetch(
+				"https://example.com/stuff/selfhosted/superautopets/",
+			);
+			expect(proxyResp.status).toBe(200);
+			expect(proxyResp.headers.get("x-frame-options")).toBeNull();
+			expect(proxyResp.headers.get("cache-control")).toBe("no-store");
+			expect(await proxyResp.text()).toBe("<html><body>ok</body></html>");
+			expect(fetchSpy).toHaveBeenCalledWith(
+				"https://html-classic.itch.zone/html/18047452/Production%20WebGL/index.html",
+				expect.objectContaining({ method: "GET" }),
+			);
+		} finally {
+			fetchSpy.mockRestore();
+		}
+	});
+
+	it("rewrites /backdrop.png to Terraria backdrop with COOP/COEP headers", async () => {
+		const resp = await exports.default.fetch("https://example.com/backdrop.png");
+		expect(resp.status).toBe(200);
+		expect(await resp.text()).toContain(":/stuff/selfhosted/terraria/backdrop.png");
+		expect(resp.headers.get("cross-origin-opener-policy")).toBe("same-origin");
+		expect(resp.headers.get("cross-origin-embedder-policy")).toBe("require-corp");
+	});
+
+	it("adds COOP and COEP headers for Danganronpa and framed PSP games only", async () => {
+		const danganResp = await exports.default.fetch(
+			"https://example.com/stuff/selfhosted/danganronpa/",
+		);
+		expect(danganResp.status).toBe(200);
+		expect(danganResp.headers.get("cross-origin-opener-policy")).toBe("same-origin");
+		expect(danganResp.headers.get("cross-origin-embedder-policy")).toBe("require-corp");
+
+		const lbpFrameResp = await exports.default.fetch(
+			"https://example.com/iframe?url=/stuff/selfhosted/lbp/",
+		);
+		expect(lbpFrameResp.status).toBe(200);
+		expect(lbpFrameResp.headers.get("cross-origin-opener-policy")).toBe("same-origin");
+		expect(lbpFrameResp.headers.get("cross-origin-embedder-policy")).toBe("require-corp");
+
+		const normalFrameResp = await exports.default.fetch(
+			"https://example.com/iframe?url=/stuff/selfhosted/fnf/",
+		);
+		expect(normalFrameResp.status).toBe(200);
+		expect(normalFrameResp.headers.get("cross-origin-opener-policy")).toBeNull();
+		expect(normalFrameResp.headers.get("cross-origin-embedder-policy")).toBeNull();
+	});
+
+	it("retries transient 502 errors on Wisp relay WebSocket upgrades", async () => {
+		let attempts = 0;
+		const flakyShard = {
+			fetch: async () => {
+				attempts++;
+				if (attempts < 3) {
+					return new Response("Bad Gateway", { status: 502 });
+				}
+				const pair = new WebSocketPair();
+				return new Response(null, { status: 101, webSocket: pair[0] });
+			},
+		} as unknown as Fetcher;
+		const resp = await gatewayWorker.fetch(
+			new Request("https://example.com/tvv4up/", {
+				headers: { upgrade: "websocket" },
+			}),
+			{
+				PROXY_SHARD_1: flakyShard,
+				PROXY_SHARD_2: flakyShard,
+				PROXY_SHARD_3: flakyShard,
+				PROXY_SHARD_4: flakyShard,
+			} as unknown as Env,
+			{ waitUntil: () => {}, passThroughOnException: () => {} } as unknown as ExecutionContext,
+		);
+		expect(attempts).toBe(3);
+		expect(resp.status).toBe(101);
+		expect(resp.webSocket).toBeDefined();
 	});
 });

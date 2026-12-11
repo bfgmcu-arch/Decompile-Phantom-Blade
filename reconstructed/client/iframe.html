@@ -99,7 +99,9 @@
 
         function goFullscreen(id) {
         var element = document.getElementById(id);
-        if (element.mozRequestFullScreen) {
+        if (element.requestFullscreen) {
+          element.requestFullscreen();
+        } else if (element.mozRequestFullScreen) {
           element.mozRequestFullScreen();
         } else if (element.webkitRequestFullScreen) {
           element.webkitRequestFullScreen();
@@ -137,15 +139,15 @@ function connectWebSocket() {
     sessionStorage.setItem('onlineuserslocal',  data.users)
 };
 
-socket.onclose = () => {
+socket.onclose = (event) => {
     console.warn(`attempting to get online users...`, event);
     setTimeout(connectWebSocket, 5000);
-    document.getElementById("online").innerText = `online users: ${sessionStorage.setItem('onlineuserslocal',  data.users)}`;
+    document.getElementById("online").innerText = `online users: ${sessionStorage.getItem('onlineuserslocal') || '0'}`;
 };
 
 socket.onerror = function(error) {
         console.error(`WebSocket error:`, error);
-        webSocket.close();
+        if (socket) socket.close();
     };
 }
 connectWebSocket();
@@ -203,5 +205,4 @@ function loadthething(){
                 });
               </script>
     </body>
-</script>
 </html>

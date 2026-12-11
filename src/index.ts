@@ -39,12 +39,30 @@ function selectProxyShard(pathname: string, env: Env): Fetcher {
 	return shards[fnv1aHash(pathname) % shards.length];
 }
 
-function isBuckshotEntryPath(pathname: string): boolean {
-	return (
-		pathname === "/stuff/selfhosted/buckshot-roulette" ||
-		pathname === "/stuff/selfhosted/buckshot-roulette/" ||
-		pathname === "/stuff/selfhosted/buckshot-roulette/index.html"
-	);
+const FIXED_GAME_ENTRY_PREFIXES: readonly string[] = [
+	"/stuff/selfhosted/buckshot-roulette",
+	"/stuff/selfhosted/pizzatower",
+	"/stuff/selfhosted/fnf",
+	"/stuff/selfhosted/survivorio",
+	"/stuff/selfhosted/undertale",
+	"/stuff/selfhosted/deltarune",
+	"/stuff/selfhosted/mcpe",
+	"/stuff/selfhosted/lbp",
+	"/stuff/selfhosted/bartblast",
+	"/stuff/selfhosted/Dogeminer2",
+	"/stuff/selfhosted/danganronpa",
+	"/cdn/projects/basketbros-io",
+];
+
+const SUPER_AUTO_PETS_BASE = "https://html-classic.itch.zone/html/18047452/Production%20WebGL/";
+
+function isFixedGameEntryPath(pathname: string): boolean {
+	for (const prefix of FIXED_GAME_ENTRY_PREFIXES) {
+		if (pathname === prefix || pathname === `${prefix}/` || pathname === `${prefix}/index.html`) {
+			return true;
+		}
+	}
+	return false;
 }
 
 function shouldCheckUiWorker(request: Request, pathname: string): boolean {
@@ -54,8 +72,11 @@ function shouldCheckUiWorker(request: Request, pathname: string): boolean {
 	if (request.headers.get("upgrade")?.toLowerCase() === "websocket") {
 		return false;
 	}
+	if (isFixedGameEntryPath(pathname)) {
+		return true;
+	}
 	if (
-		(pathname.startsWith("/stuff/selfhosted/") && !isBuckshotEntryPath(pathname)) ||
+		pathname.startsWith("/stuff/selfhosted/") ||
 		pathname.startsWith("/cdn/") ||
 		pathname.startsWith("/apps/") ||
 		pathname in RELAY_SHARD_MAP
@@ -86,6 +107,26 @@ function parseRangeQuery(rawRange: string | null): { start: number; end: number 
 	return { start, end };
 }
 
+function shouldEnableCoi(url: URL, targetPathname: string): boolean {
+	if (
+		targetPathname.startsWith("/stuff/selfhosted/terraria/") ||
+		targetPathname === "/stuff/selfhosted/danganronpa" ||
+		targetPathname.startsWith("/stuff/selfhosted/danganronpa/") ||
+		targetPathname === "/stuff/selfhosted/lbp" ||
+		targetPathname.startsWith("/stuff/selfhosted/lbp/")
+	) {
+		return true;
+	}
+	if (url.pathname === "/iframe" || url.pathname === "/iframe.html") {
+		const framedUrl = url.searchParams.get("url") || "";
+		return (
+			framedUrl.startsWith("/stuff/selfhosted/danganronpa") ||
+			framedUrl.startsWith("/stuff/selfhosted/lbp")
+		);
+	}
+	return false;
+}
+
 export default {
 	async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
 		const url = new URL(request.url);
@@ -113,15 +154,119 @@ export default {
 			return env.REALTIME_WORKER.fetch(request);
 		}
 
+		if (isReadMethod && url.pathname === "/stuff/selfhosted/superautopets") {
+			return new Response(null, {
+				status: 302,
+				headers: {
+					Location: "/stuff/selfhosted/superautopets/",
+				},
+			});
+		}
+
+		if (isReadMethod && url.pathname.startsWith("/stuff/selfhosted/superautopets/")) {
+			const relPath =
+				url.pathname.slice("/stuff/selfhosted/superautopets/".length).replace(/^\/+/, "") ||
+				"index.html";
+			const upstreamUrl = new URL(relPath + url.search, SUPER_AUTO_PETS_BASE);
+			const upstreamResponse = await fetch(upstreamUrl.toString(), {
+				method: request.method,
+				headers: {
+					accept: request.headers.get("accept") || "*/*",
+				},
+			});
+			const headers = new Headers(upstreamResponse.headers);
+			headers.delete("x-frame-options");
+			headers.delete("content-security-policy");
+			headers.delete("content-security-policy-report-only");
+			if (request.method === "GET" && upstreamResponse.ok && relPath === "index.html") {
+				const html = await upstreamResponse.text();
+				const cleanedHtml = html.replace(
+					/<script[^>]*static\.itch\.io\/htmlgame\.js[^>]*><\/script>\s*/gi,
+					"",
+				);
+				headers.delete("content-length");
+				headers.delete("etag");
+				headers.delete("last-modified");
+				headers.set("cache-control", "no-store");
+				return new Response(cleanedHtml, {
+					status: upstreamResponse.status,
+					statusText: upstreamResponse.statusText,
+					headers,
+				});
+			}
+			return new Response(upstreamResponse.body, {
+				status: upstreamResponse.status,
+				statusText: upstreamResponse.statusText,
+				headers,
+			});
+		}
+
 		if (shouldCheckUiWorker(request, url.pathname)) {
 			const uiResponse = await env.UI_WORKER.fetch(request);
 			if (uiResponse.status !== 404) {
+				if (
+					isReadMethod &&
+					uiResponse.status >= 200 &&
+					uiResponse.status < 400 &&
+					shouldEnableCoi(url, url.pathname)
+				) {
+					const headers = new Headers(uiResponse.headers);
+					headers.set("cross-origin-opener-policy", "same-origin");
+					headers.set("cross-origin-embedder-policy", "require-corp");
+					return new Response(uiResponse.body, {
+						status: uiResponse.status,
+						statusText: uiResponse.statusText,
+						headers,
+					});
+				}
 				return uiResponse;
 			}
 		}
 
-		const shard = selectProxyShard(url.pathname, env);
-		const isBuckshotAsset = url.pathname.startsWith("/stuff/selfhosted/buckshot-roulette/");
+		let targetPathname = url.pathname;
+		let upstreamRequest = request;
+		if (isReadMethod && url.pathname.startsWith("/play/")) {
+			const rewrittenUrl = new URL(url.toString());
+			rewrittenUrl.pathname = `/stuff/selfhosted/Dogeminer2/${url.pathname.slice("/play/".length)}`;
+			targetPathname = rewrittenUrl.pathname;
+			upstreamRequest = new Request(rewrittenUrl.toString(), {
+				method: request.method,
+				headers: request.headers,
+			});
+		} else if (isReadMethod && url.pathname === "/backdrop.png") {
+			const rewrittenUrl = new URL(url.toString());
+			rewrittenUrl.pathname = "/stuff/selfhosted/terraria/backdrop.png";
+			targetPathname = rewrittenUrl.pathname;
+			upstreamRequest = new Request(rewrittenUrl.toString(), {
+				method: request.method,
+				headers: request.headers,
+			});
+		}
+
+		const shard = selectProxyShard(targetPathname, env);
+		if (
+			request.headers.get("upgrade")?.toLowerCase() === "websocket" &&
+			targetPathname in RELAY_SHARD_MAP
+		) {
+			let lastResponse: Response | null = null;
+			for (let attempt = 0; attempt < 4; attempt++) {
+				const wsRequest = new Request(upstreamRequest.url, {
+					method: request.method,
+					headers: request.headers,
+				});
+				const wsResponse = await shard.fetch(wsRequest);
+				if (wsResponse.status === 101 || wsResponse.webSocket || wsResponse.status < 500) {
+					return wsResponse;
+				}
+				await wsResponse.body?.cancel();
+				lastResponse = wsResponse;
+			}
+			if (lastResponse) {
+				return lastResponse;
+			}
+		}
+
+		const isBuckshotAsset = targetPathname.startsWith("/stuff/selfhosted/buckshot-roulette/");
 		const rangeSlice =
 			isReadMethod && isBuckshotAsset ? parseRangeQuery(url.searchParams.get("r")) : null;
 
@@ -140,11 +285,11 @@ export default {
 			upstreamUrl.searchParams.delete("r");
 			const forwardHeaders = new Headers(request.headers);
 			forwardHeaders.set("range", `bytes=${rangeSlice.start}-${rangeSlice.end}`);
-			const upstreamRequest = new Request(upstreamUrl.toString(), {
+			const rangeRequest = new Request(upstreamUrl.toString(), {
 				method: request.method,
 				headers: forwardHeaders,
 			});
-			const shardResponse = await shard.fetch(upstreamRequest);
+			const shardResponse = await shard.fetch(rangeRequest);
 			if (!shardResponse.ok) {
 				return shardResponse;
 			}
@@ -177,14 +322,25 @@ export default {
 			return sliceResponse;
 		}
 
-		const shardResponse = await shard.fetch(request);
+		const shardResponse = await shard.fetch(upstreamRequest);
 		if (isReadMethod && shardResponse.ok && isBuckshotAsset) {
 			const headers = new Headers(shardResponse.headers);
-			if (/\.part\d+$/.test(url.pathname)) {
+			if (/\.part\d+$/.test(targetPathname)) {
 				headers.set("cache-control", "public, max-age=604800, immutable");
-			} else if (/\.(js|png|wasm)$/.test(url.pathname)) {
+			} else if (/\.(js|png|wasm)$/.test(targetPathname)) {
 				headers.set("cache-control", "public, max-age=86400");
 			}
+			return new Response(shardResponse.body, {
+				status: shardResponse.status,
+				statusText: shardResponse.statusText,
+				headers,
+			});
+		}
+
+		if (isReadMethod && shardResponse.ok && shouldEnableCoi(url, targetPathname)) {
+			const headers = new Headers(shardResponse.headers);
+			headers.set("cross-origin-opener-policy", "same-origin");
+			headers.set("cross-origin-embedder-policy", "require-corp");
 			return new Response(shardResponse.body, {
 				status: shardResponse.status,
 				statusText: shardResponse.statusText,

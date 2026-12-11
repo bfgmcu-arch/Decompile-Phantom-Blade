@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const randomtextstuff = [
         "we are failing AP Research",
         "Abdullah stop, do your work",
-        "Jake stop selling Santagrams or else"
+        "Jake stop selling Santagrams or else",
         "Jake you're a dead man"
     ];
     if (loadingScreen) {

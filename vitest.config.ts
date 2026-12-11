@@ -20,8 +20,20 @@ export default defineConfig({
 						}
 						if (
 							url.pathname === "/" ||
+							url.pathname === "/iframe" ||
 							url.pathname === "/calculus/nyc" ||
-							url.pathname === "/stuff/selfhosted/buckshot-roulette/"
+							url.pathname === "/stuff/selfhosted/buckshot-roulette/" ||
+							url.pathname === "/stuff/selfhosted/pizzatower/" ||
+							url.pathname === "/stuff/selfhosted/fnf/" ||
+							url.pathname === "/stuff/selfhosted/survivorio/" ||
+							url.pathname === "/stuff/selfhosted/undertale/" ||
+							url.pathname === "/stuff/selfhosted/deltarune/" ||
+							url.pathname === "/stuff/selfhosted/mcpe/" ||
+							url.pathname === "/stuff/selfhosted/lbp/" ||
+							url.pathname === "/stuff/selfhosted/bartblast/" ||
+							url.pathname === "/stuff/selfhosted/Dogeminer2/" ||
+							url.pathname === "/stuff/selfhosted/danganronpa/" ||
+							url.pathname === "/cdn/projects/basketbros-io/"
 						) {
 							return new Response("ui-ok", {
 								status: 200,
